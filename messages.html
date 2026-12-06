@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Messages - The Daily Hub Admin</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .messages-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .messages-header h1 {
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-buttons a,
+        .header-buttons button {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .header-buttons button {
+            background: #dc2626;
+        }
+
+        .message-count {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .message-count strong {
+            color: #2563eb;
+            font-size: 22px;
+        }
+
+        #messageStatus {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .message-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow-wrap: anywhere;
+        }
+
+        .message-card h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 21px;
+        }
+
+        .message-meta {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .message-body {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .message-email {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .messages-container {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .messages-header h1 {
+                font-size: 25px;
+            }
+
+            .message-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="messages-container">
+
+        <header class="messages-header">
+            <h1>Contact Messages</h1>
+
+            <div class="header-buttons">
+                <a href="index.html">Admin Dashboard</a>
+                <button id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+
+        <div class="message-count">
+            Total Messages: <strong id="messageCount">0</strong>
+        </div>
+
+        <p id="messageStatus">Checking admin login...</p>
+
+        <section id="messageList" class="message-list"></section>
+
+    </main>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        import {
+            collection,
+            getDocs,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const messageList = document.getElementById("messageList");
+        const messageStatus = document.getElementById("messageStatus");
+        const messageCount = document.getElementById("messageCount");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        function showText(tag, className, text) {
+            const element = document.createElement(tag);
+            element.className = className;
+            element.textContent = text;
+            return element;
+        }
+
+        async function loadMessages() {
+            messageStatus.textContent = "Loading messages...";
+            messageList.innerHTML = "";
+
+            try {
+                const messagesQuery = query(
+                    collection(db, "contactMessages"),
+                    orderBy("createdAt", "desc")
+                );
+
+                const snapshot = await getDocs(messagesQuery);
+
+                messageCount.textContent = snapshot.size;
+
+                if (snapshot.empty) {
+                    messageStatus.textContent = "No contact messages yet.";
+                    return;
+                }
+
+                messageStatus.textContent = "Messages loaded successfully.";
+
+                snapshot.forEach((documentSnapshot) => {
+                    const message = documentSnapshot.data();
+
+                    const card = document.createElement("article");
+                    card.className = "message-card";
+
+                    const title = showText(
+                        "h2",
+                        "",
+                        message.subject || "No subject"
+                    );
+
+                    const meta = document.createElement("div");
+                    meta.className = "message-meta";
+
+                    const name = showText(
+                        "div",
+                        "",
+                        "Name: " + (message.name || "Not provided")
+                    );
+
+                    const email = document.createElement("div");
+                    email.append("Email: ");
+
+                    const emailLink = document.createElement("a");
+                    emailLink.className = "message-email";
+                    emailLink.textContent = message.email || "Not provided";
+
+                    if (message.email) {
+                        emailLink.href = "mailto:" + message.email;
+                    }
+
+                    email.appendChild(emailLink);
+
+                    let dateText = "Date: Not available";
+
+                    if (message.createdAt && message.createdAt.toDate) {
+                        dateText = "Date: " +
+                            message.createdAt.toDate().toLocaleString();
+                    }
+
+                    const date = showText("div", "", dateText);
+
+                    meta.append(name, email, date);
+
+                    const body = showText(
+                        "div",
+                        "message-body",
+                        message.message || "No message"
+                    );
+
+                    card.append(title, meta, body);
+                    messageList.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Messages loading error:", error);
+
+                messageStatus.textContent =
+                    "Messages could not be loaded. Please check your admin login and Firestore Rules.";
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            loadMessages();
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Logout failed. Please try again.");
+            }
+        });
+    </script>
+
+</body>
+</html>

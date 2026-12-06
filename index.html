@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | The Daily Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>The Daily Hub</h2>
+                <span>ADMIN PANEl</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="active">Dashboard</a>
+                <a href="articles.html">All Articles</a>
+                <a href="add-article.html">Add New Article</a>
+                <a href="categories.html">Categories</a>
+                <a href="media.html">Media Library</a>
+                <a href="messages.html">Contact Messages</a>
+                <a href="settings.html">Settings</a>
+
+                <button id="logoutBtn" class="sidebar-logout" type="button">
+                    Logout
+                </button>
+
+            </nav>
+
+            <a href="../index.html" class="view-website">
+                View Website ↗
+            </a>
+
+        </aside>
+
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- topbar -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to The Daily Hub Admin Panel</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                    <div class="profile-icon">A</div>
+                </div>
+
+            </header>
+
+
+
+            <!-- Dashboard Welcome -->
+            <section class="Welcome-section">
+
+                <div>
+                    <h2>Welcome Back, Admin!</h2>
+                    <p>Manage your website and articles from one place.</p>
+                </div>
+
+
+                <a href="add-article.html" class="new-article-btn">
+                    + Create New Article
+                </a>
+
+
+            </section>
+
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Articles</p>
+                    <h2 id="totalArticles">12</h2>
+                    <span>All articles on your website</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Published</p>
+                    <h2 id="publishedArticles">8</h2>
+                    <span>Live articles</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Drafts</p>
+                    <h2 id="draftArticles">4</h2>
+                    <span>Unpublished articles</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Categories</p>
+                    <h2 id="totalCategories">6</h2>
+                    <span>Website categories</span>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Articles -->
+            <section class="articles-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Articles</h2>
+                        <p>Manage your latest blog posts.</p>
+                    </div>
+
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Article Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="articlesTable">
+
+                            <tr>
+                                <td>What Is Artificial Intelligence?</td>
+                                <td>Technology</td>
+                                <td>24 Nov 2026</td>
+                                <td><span class="status published">Published</span></td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Learn Something New Every Day</td>
+                                <td>Education</td>
+                                <td>23 Nov 2026</td>
+                                <td><span class="status draft">Draft</span></td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="script.js"></script>
+    <script type="module" src="admin-auth.js"></script>
+    <script type="module" src="articles-firebase.js"></script>
+
+
+    <script type="module">
+        import { auth } from "./firebase-config.js";
+
+        import {
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        logoutBtn.addEventListener("click", async function () {
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Logout failed. Please try again.");
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

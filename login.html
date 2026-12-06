@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | The Daily Hub</title>
+
+    <link rel="stylesheet" href="login-style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>The Daily Hub</h1>
+        <h2>Admin Login</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Admin Email"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <p>
+                <a href="#" id="forgotPassword">
+                    Forgot Password?
+                </a>
+            </p>
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+            <p id="message" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+    <script type="module">
+
+        import { auth } from "./firebase-config.js";
+
+        import {
+            signInWithEmailAndPassword,
+            sendPasswordResetEmail,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const ADMIN_UID = "sl9QeTelXJfGz9LhOPALrUc82QH3";
+
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+        const forgotPassword = document.getElementById("forgotPassword");
+
+        // Admin Login
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+            message.textContent = "Please wait...";
+
+            try {
+
+                const credential = await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+                // Verify authorized admin UID
+                if (credential.user.uid !== ADMIN_UID) {
+
+                    await signOut(auth);
+
+                    message.textContent =
+                        "Access denied. This account is not authorized as admin.";
+
+                    return;
+                }
+
+                message.textContent = "Login successful!";
+
+                window.location.replace("index.html");
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                message.textContent =
+                    "Login failed. Please check your email and password.";
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+
+            }
+
+        });
+
+        // Forgot Password
+        forgotPassword.addEventListener("click", async (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+
+            if (!email) {
+                message.textContent =
+                    "Please enter your admin email first.";
+                return;
+            }
+
+            try {
+
+                await sendPasswordResetEmail(auth, email);
+
+                message.textContent =
+                    "Password reset email sent! Please check your inbox.";
+
+            } catch (error) {
+
+                console.error("Password reset error:", error);
+
+                message.textContent =
+                    "Could not send reset email. Please check the email address.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

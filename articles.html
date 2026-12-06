@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Articles | The Daily Hub Admin</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1>All Articles</h1>
+                <p>View and manage your blog articles.</p>
+            </div>
+
+            <a href="add-article.html" class="new-article-btn">
+                + Add Article
+            </a>
+
+        </header>
+
+
+        <!-- Articles Table -->
+        <section class="articles-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Article Library</h2>
+                    <p>Your saved articles will appear here.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Article Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allArticlesTable">
+
+                        <tr>
+                            <td colspan="5">Loading articles...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <p style="margin-top: 25px;">
+            <a href="index.html" class="edit-btn">
+                ← Back to Dashboard
+            </a>
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="articles-firebase.js"></script>
+
+
+    <script type="module">
+        import { auth } from "./firebase-config.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const ADMIN_UID = "sl9QeTelXJfGz9LhOPALrUc82QH3";
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user || user.uid !== ADMIN_UID) {
+                window.location.replace("login.html");
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

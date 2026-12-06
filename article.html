@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Article - The Daily Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .article-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+        }
+
+        .article-page img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .article-page h1 {
+            font-size: 32px;
+            line-height: 1.4;
+            margin: 15px 0;
+        }
+
+        .article-meta {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .article-content {
+            font-size: 18px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3 {
+            color: #1e293b;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 25px 0 12px;
+        }
+
+        .article-content h1 {
+            font-size: 30px;
+        }
+
+        .article-content h2 {
+            font-size: 25px;
+        }
+
+        .article-content h3 {
+            font-size: 21px;
+        }
+
+        .article-content p {
+            margin: 0 0 18px;
+        }
+
+        .article-content ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 8px;
+        }
+
+        .article-content strong {
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .article-page {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            .article-page h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="article-page">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div id="articleDetails">
+            <h2>Loading article...</h2>
+        </div>
+    </main>
+
+    <script type="module">
+        import { db } from "./admin/firebase-config.js";
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const articleDetails = document.getElementById("articleDetails");
+
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, function (char) {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[char];
+            });
+        }
+
+        function formatInline(text) {
+            return escapeHtml(text)
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\*(.*?)\*/g, "<em>$1</em>");
+        }
+
+        function formatArticleContent(content) {
+            const lines = content.replace(/\r\n?/g, "\n").split("\n");
+
+            let html = "";
+            let paragraph = [];
+            let inList = false;
+
+            function closeParagraph() {
+                if (paragraph.length > 0) {
+                    html += "<p>" + paragraph.map(formatInline).join("<br>") + "</p>";
+                    paragraph = [];
+                }
+            }
+
+            function closeList() {
+                if (inList) {
+                    html += "</ul>";
+                    inList = false;
+                }
+            }
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+
+                if (!trimmed) {
+                    closeParagraph();
+                    closeList();
+                    continue;
+                }
+
+                const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+                if (heading) {
+                    closeParagraph();
+                    closeList();
+
+                    const level = heading[1].length;
+                    html += `<h${level}>${formatInline(heading[2])}</h${level}>`;
+                    continue;
+                }
+
+                const listItem = trimmed.match(/^-\s+(.+)$/);
+
+                if (listItem) {
+                    closeParagraph();
+
+                    if (!inList) {
+                        html += "<ul>";
+                        inList = true;
+                    }
+
+                    html += `<li>${formatInline(listItem[1])}</li>`;
+                    continue;
+                }
+
+                closeList();
+                paragraph.push(trimmed);
+            }
+
+            closeParagraph();
+            closeList();
+
+            return html;
+        }
+
+        async function loadArticle() {
+            const params = new URLSearchParams(window.location.search);
+            const articleId = params.get("id");
+
+            if (!articleId) {
+                articleDetails.textContent = "Article ID was not provided.";
+                return;
+            }
+
+            try {
+                const articleRef = doc(db, "articles", articleId);
+                const articleSnap = await getDoc(articleRef);
+
+                if (!articleSnap.exists()) {
+                    articleDetails.textContent = "Article not found.";
+                    return;
+                }
+
+                const article = articleSnap.data();
+
+                if (article.status !== "published") {
+                    articleDetails.textContent = "This article is not available.";
+                    return;
+                }
+
+                document.title = article.title + " - The Daily Hub";
+
+                articleDetails.innerHTML = `
+                    <span class="article-meta">
+                        ${article.category || "General"} |
+                        ${article.date || ""}
+                    </span>
+
+                    <h1></h1>
+
+                    <p class="article-meta"></p>
+
+                    ${article.image ? `<img src="${article.image}" alt="">` : ""}
+
+                    <div class="article-content"></div>
+                `;
+
+                articleDetails.querySelector("h1").textContent = article.title || "";
+                articleDetails.querySelector("p.article-meta").textContent =
+                    article.description || "";
+
+                articleDetails.querySelector(".article-content").innerHTML =
+                    formatArticleContent(article.content || "");
+
+            } catch (error) {
+                console.error("Article loading error:", error);
+                articleDetails.textContent =
+                    "Article could not be loaded. Please try again.";
+            }
+        }
+
+        loadArticle();
+    </script>
+
+</body>
+
+</html>
