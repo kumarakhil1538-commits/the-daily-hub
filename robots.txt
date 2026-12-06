@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kumarakhil1538-commits.github.io/the-daily-hub/sitemap.xml
