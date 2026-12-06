@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +9,79 @@
     <title>Add New Article | The Daily Hub</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .image-search-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .image-search-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .image-result {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px;
+            background: #fff;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .image-result:hover {
+            border-color: #2563eb;
+        }
+
+        .image-result img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .image-result strong {
+            display: block;
+            margin-top: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .selected-image-preview {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #16a34a;
+            border-radius: 8px;
+            background: #f0fdf4;
+        }
+
+        .selected-image-preview img {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .image-status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .selected-image-preview p {
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+    </style>
 </head>
 
 <body>
@@ -31,7 +105,8 @@
 
                 <div class="form-group">
                     <label for="articleTitle">Article Title</label>
-                    <input type="text" id="articleTitle" placeholder="Enter article title" required>
+                    <input type="text" id="articleTitle"
+                        placeholder="Enter article title" required>
                 </div>
 
                 <div class="form-group">
@@ -43,17 +118,65 @@
 
                 <div class="form-group">
                     <label for="articleDescription">Short Description</label>
-                    <textarea id="articleDescription" rows="4" placeholder="Write a short description..."
+                    <textarea id="articleDescription" rows="4"
+                        placeholder="Write a short description..."
                         required></textarea>
                 </div>
 
+                <!-- Image selection from Media Library -->
                 <div class="form-group">
-                    <label for="articleImage">Article Image Path</label>
-                    <input type="text" id="articleImage" placeholder="images/article-image.jpg">
+
+                    <label for="articleImageName">
+                        Select Image from Media Library
+                    </label>
+
+                    <input
+                        type="text"
+                        id="articleImageName"
+                        class="image-search-box"
+                        placeholder="Enter saved image name, e.g. mind"
+                        autocomplete="off"
+                    >
+
+                    <div class="image-status" id="imageSearchStatus">
+                        Type an image name saved in Media Library.
+                    </div>
+
+                    <div
+                        class="image-search-results"
+                        id="imageSearchResults">
+                    </div>
+
+                    <div
+                        class="selected-image-preview"
+                        id="selectedImagePreview">
+
+                        <strong>Selected Image</strong>
+
+                        <p id="selectedImageName"></p>
+
+                        <p id="selectedImagePath"></p>
+
+                        <img id="selectedImageElement" alt="Selected article image">
+
+                        <button
+                            type="button"
+                            class="edit-btn"
+                            id="removeSelectedImage"
+                            style="margin-top: 10px;">
+                            Remove Image
+                        </button>
+
+                    </div>
+
+                    <!-- Actual path saved with article -->
+                    <input type="hidden" id="articleImage" value="">
+
                 </div>
 
 
                 <div class="form-group">
+
                     <label>Article Content</label>
 
                     <div class="editor-toolbar">
@@ -107,13 +230,20 @@
 
                     </div>
 
-                    <div id="articleContent" class="rich-editor" contenteditable="true" role="textbox"
-                        aria-multiline="true" data-placeholder="Write your complete article here..."></div>
+                    <div
+                        id="articleContent"
+                        class="rich-editor"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-multiline="true"
+                        data-placeholder="Write your complete article here...">
+                    </div>
 
                 </div>
 
 
                 <div class="form-actions">
+
                     <button type="button" class="edit-btn" id="saveDraftBtn">
                         Save Draft
                     </button>
@@ -121,6 +251,7 @@
                     <button type="submit" class="new-article-btn">
                         Publish Article
                     </button>
+
                 </div>
 
             </form>
@@ -134,5 +265,4 @@
     <script type="module" src="categories-loader.js"></script>
 
 </body>
-
 </html>
