@@ -1,199 +1,425 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html>
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, intial-scale=1.0">
 
-    <title>Admin Dashboard | The Daily Hub</title>
+    <title>The Daily Hub - Explore,Learn & Discover</title>
+
+    <meta name="description"
+        content="The Daily Hub brings you useful articles about technology, education, artificial intelligence, lifestyle, business and general knowledge.">
+
+    <meta name="theme-color" content="#14213d">
+
+    <meta property="og:title" content="The Daily Hub">
+    <meta property="og:description"
+        content="Explore ideas, learn something new and discover useful information every day.">
+    <meta property="og:type" content="website">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="admin-container">
+    <!-- top bar -->
+    <div class="top bar">
+        <div class="container top-bar-content">
+            <span>Welcome to The Daily Hub</span>
+            <span>Explore. Learn. Discover.</span>
+        </div>
+    </div>
 
-        <!-- sidebar -->
-        <aside class="sidebar">
 
-            <div class="brand">
-                <h2>The Daily Hub</h2>
-                <span>ADMIN PANEl</span>
+    <!-- header  -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                The Daily <span>Hub.</span>
+            </a>
+
+            <div class="header-tagline">
+                Your Daily Dose of Knowledge
             </div>
 
-            <nav class="sidebar-nav">
+        </div>
 
-                <a href="index.html" class="active">Dashboard</a>
-                <a href="articles.html">All Articles</a>
-                <a href="add-article.html">Add New Article</a>
-                <a href="categories.html">Categories</a>
-                <a href="media.html">Media Library</a>
-                <a href="messages.html">Contact Messages</a>
-                <a href="settings.html">Settings</a>
+    </header>
 
-                <button id="logoutBtn" class="sidebar-logout" type="button">
-                    Logout
-                </button>
 
-            </nav>
+    <!-- navigation -->
+    <nav class="main-navigation">
 
-            <a href="../index.html" class="view-website">
-                View Website ↗
-            </a>
+        <div class="container nav-content">
+
+            <div class="navbar">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="#technology">Technology</a>
+
+                <a href="#education">Education</a>
+
+                <a href="#ai-tools">AI & Tools</a>
+
+                <a href="#business">Business</a>
+
+                <a href="#lifestyle">LIfestyle</a>
+
+                <a href="#latest">More Articles</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTAINER -->
+    <main class="container blog-layout">
+
+
+        <!-- LEFT CONTENT -->
+        <div class="main-content">
+
+
+            <!-- FEATURED SECTION -->
+            <section class="featured-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        EDITOR'S PICK
+                    </span>
+
+                    <h1>Featured Article</h1>
+
+                </div>
+
+                <div class="featured-card">
+
+                    <div class="featured-image">
+                        <img src="images/ai.jpeg" alt="Artificial intelligence technology" loading="lazy">
+                    </div>
+
+                    <div class="featured-info">
+
+                        <span class="post-category">
+                            TECHNOLOGY
+                        </span>
+
+                        <h2>
+                            What Is Artificial Intelligence?
+                            A Beginner's Guide
+                        </h2>
+
+                        <p>
+                            Discover what artificial intelligence is,
+                            how it works, its everyday uses and
+                            how it is changing our world.
+                        </p>
+
+                        <a href="articles/what-is-artificial-intelligence.html" class="read-more">
+                            Read Full Article →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LATEST ARTICLES -->
+            <section class="latest-section" id="latest">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        FRESH KNOWLEDGE
+                    </span>
+
+                    <h2>Latest Articles</h2>
+
+                    <p>
+                        Explore our latest stories, guides and discoveries.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="article-search">
+
+                    <input type="search" id="searchInput" placeholder="Search articles...">
+
+                    <span>🔍</span>
+
+                </div>
+
+
+                <!-- ARTICLES FROM JSON -->
+                <div class="article-grid">
+
+                    <!-- Articles load here using JavaScript -->
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT SECTION -->
+            <section class="about-section" id="about">
+
+                <span class="section-label">
+                    ABOUT OUR BLOG
+                </span>
+
+                <h2>Discover Something New Every Day</h2>
+
+                <p>
+                    The Daily Hub is a place where curiosity meets
+                    knowledge. We share useful articles, learning
+                    resources, technology information and interesting
+                    ideas to help readers discover something new.
+                </p>
+
+                <a href="about.html" class="read-more">
+                    Know More About Us →
+                </a>
+
+            </section>
+
+
+        </div>
+
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar">
+
+
+            <!-- SEARCH WIDGET -->
+            <div class="sidebar-widget">
+
+                <h3>Search This Blog</h3>
+
+                <div class="sidebar-search">
+
+                    <input type="search" placeholder="Search here...">
+                    <span>🔍</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT WIDGET -->
+            <div class="sidebar-widget about-widget">
+
+                <h3>About The Daily Hub</h3>
+
+                <div class="sidebar-logo">
+                    The Daily <span>Hub.</span>
+                </div>
+
+                <p>
+                    Your daily destination for technology,
+                    education, AI, lifestyle and useful knowledge.
+                </p>
+
+                <a href="about.html">
+                    Read More →
+                </a>
+
+            </div>
+
+
+            <!-- CATEGORIES WIDGET -->
+            <div class="sidebar-widget">
+
+                <h3>Explore Categories</h3>
+
+                <ul class="category-list">
+
+                    <li>
+                        <a href="#latest">
+                            <span>💻 Technology</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            <span>📚 Education</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            <span>🤖 AI & Tools</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            <span>💼 Business</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            <span>🌱 Lifestyle</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            <span>🌍 General Knowledge</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- POPULAR POSTS -->
+            <div class="sidebar-widget">
+
+                <h3>Popular Posts</h3>
+
+                <div class="popular-post">
+
+                    <img src="images/ai.jpeg" alt="Artificial intelligence" loading="lazy">
+
+                    <div>
+                        <a href="articles/what-is-artificial-intelligence.html">
+                            What Is Artificial Intelligence?
+                        </a>
+
+                        <span>Technology</span>
+                    </div>
+
+                </div>
+
+                <div class="popular-post">
+
+                    <img src="images/daily-hub.jpeg" alt="World globe" loading="lazy">
+
+                    <div>
+                        <a href="#latest">
+                            Welcome to The Daily Hub
+                        </a>
+
+                        <span>General Knowledge</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT POSTS -->
+            <div class="sidebar-widget">
+
+                <h3>Recent Posts</h3>
+
+                <ul class="recent-posts">
+
+                    <li>
+                        <a href="articles/what-is-artificial-intelligence.html">
+                            What Is Artificial Intelligence?
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            Welcome to The Daily Hub
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#latest">
+                            Learn Something New Every Day
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- NEWSLETTER STYLE WIDGET -->
+            <div class="sidebar-widget subscribe-widget">
+
+                <h3>Stay Curious!</h3>
+
+                <p>
+                    Visit The Daily Hub regularly to explore
+                    new articles and useful information.
+                </p>
+
+                <a href="#latest" class="subscribe-btn">
+                    Explore Articles
+                </a>
+
+            </div>
+
 
         </aside>
 
-
-
-        <!-- Main content -->
-        <main class="main-content">
-
-            <!-- topbar -->
-            <header class="topbar">
-
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome to The Daily Hub Admin Panel</p>
-                </div>
-
-                <div class="admin-profile">
-                    <span>Admin</span>
-                    <div class="profile-icon">A</div>
-                </div>
-
-            </header>
+    </main>
 
 
 
-            <!-- Dashboard Welcome -->
-            <section class="Welcome-section">
+    <!-- FOOTER -->
+    <footer class="footer">
 
-                <div>
-                    <h2>Welcome Back, Admin!</h2>
-                    <p>Manage your website and articles from one place.</p>
-                </div>
+        <div class="container footer-content">
 
+            <div class="footer-brand">
 
-                <a href="add-article.html" class="new-article-btn">
-                    + Create New Article
-                </a>
+                <h2>
+                    The Daily <span>Hub.</span>
+                </h2>
 
+                <p>
+                    Explore Ideas. Learn Something New.
+                    Discover Every Day.
+                </p>
 
-            </section>
-
-
-
-            <!-- Statistics -->
-            <section class="stats-grid">
-
-                <div class="stat-card">
-                    <p>Total Articles</p>
-                    <h2 id="totalArticles">12</h2>
-                    <span>All articles on your website</span>
-                </div>
-
-                <div class="stat-card">
-                    <p>Published</p>
-                    <h2 id="publishedArticles">8</h2>
-                    <span>Live articles</span>
-                </div>
-
-                <div class="stat-card">
-                    <p>Drafts</p>
-                    <h2 id="draftArticles">4</h2>
-                    <span>Unpublished articles</span>
-                </div>
-
-                <div class="stat-card">
-                    <p>Categories</p>
-                    <h2 id="totalCategories">6</h2>
-                    <span>Website categories</span>
-                </div>
-
-            </section>
+            </div>
 
 
-            <!-- Recent Articles -->
-            <section class="articles-section">
+            <div class="footer-links">
 
-                <div class="section-heading">
-                    <div>
-                        <h2>Recent Articles</h2>
-                        <p>Manage your latest blog posts.</p>
-                    </div>
+                <a href="index.html">Home</a>
 
-                    <a href="#">View All</a>
-                </div>
+                <a href="about.html">About</a>
 
-                <div class="table-container">
+                <a href="contact.html">Contact</a>
 
-                    <table>
+                <a href="privacy-policy.html">Privacy Policy</a>
 
-                        <thead>
-                            <tr>
-                                <th>Article Title</th>
-                                <th>Category</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                <a href="disclaimer.html">Disclaimer</a>
 
-                        <tbody id="articlesTable">
+                <a href="terms.html">Terms & Conditions</a>
 
-                            <tr>
-                                <td>What Is Artificial Intelligence?</td>
-                                <td>Technology</td>
-                                <td>24 Nov 2026</td>
-                                <td><span class="status published">Published</span></td>
-                                <td><button class="edit-btn">Edit</button></td>
-                            </tr>
-
-                            <tr>
-                                <td>Learn Something New Every Day</td>
-                                <td>Education</td>
-                                <td>23 Nov 2026</td>
-                                <td><span class="status draft">Draft</span></td>
-                                <td><button class="edit-btn">Edit</button></td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-    <script src="script.js"></script>
-    <script type="module" src="admin-auth.js"></script>
-    <script type="module" src="articles-firebase.js"></script>
+            </div>
 
 
-    <script type="module">
-        import { auth } from "./firebase-config.js";
+            <p class="copyright">
+                © 2026 The Daily Hub. All rights reserved.
+            </p>
 
-        import {
-            signOut
-        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        </div>
 
-        const logoutBtn = document.getElementById("logoutBtn");
+    </footer>
 
-        logoutBtn.addEventListener("click", async function () {
-            try {
-                await signOut(auth);
-                window.location.href = "login.html";
-            } catch (error) {
-                console.error("Logout error:", error);
-                alert("Logout failed. Please try again.");
-            }
-        });
-    </script>
 
+    <script type="module" src="script.js"></script>
 
 </body>
 

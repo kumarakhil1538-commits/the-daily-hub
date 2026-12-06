@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Article | The Daily Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Create New Article</h1>
+                <p>Write and prepare a new article for your website.</p>
+            </div>
+
+            <a href="index.html" class="edit-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <section class="articles-section">
+
+            <form id="articleForm">
+
+                <div class="form-group">
+                    <label for="articleTitle">Article Title</label>
+                    <input type="text" id="articleTitle" placeholder="Enter article title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleCategory">Category</label>
+                    <select id="articleCategory" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleDescription">Short Description</label>
+                    <textarea id="articleDescription" rows="4" placeholder="Write a short description..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleImage">Article Image Path</label>
+                    <input type="text" id="articleImage" placeholder="images/article-image.jpg">
+                </div>
+
+
+                <div class="form-group">
+                    <label>Article Content</label>
+
+                    <div class="editor-toolbar">
+
+                        <button type="button" data-command="undo" title="Undo">↶</button>
+                        <button type="button" data-command="redo" title="Redo">↷</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <select id="formatBlock" title="Text Format">
+                            <option value="P">Normal</option>
+                            <option value="H1">Heading 1</option>
+                            <option value="H2">Heading 2</option>
+                            <option value="H3">Heading 3</option>
+                            <option value="BLOCKQUOTE">Quote</option>
+                        </select>
+
+                        <select id="fontSize" title="Font Size">
+                            <option value="3">Normal Size</option>
+                            <option value="2">Small</option>
+                            <option value="4">Large</option>
+                            <option value="5">Extra Large</option>
+                            <option value="6">Huge</option>
+                        </select>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="bold" title="Bold"><b>B</b></button>
+                        <button type="button" data-command="italic" title="Italic"><i>I</i></button>
+                        <button type="button" data-command="underline" title="Underline"><u>U</u></button>
+                        <button type="button" data-command="strikeThrough" title="Strikethrough"><s>S</s></button>
+
+                        <input type="color" id="textColor" title="Text Color" value="#000000">
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="justifyLeft" title="Align Left">☰</button>
+                        <button type="button" data-command="justifyCenter" title="Align Center">≡</button>
+                        <button type="button" data-command="justifyRight" title="Align Right">☷</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="insertUnorderedList" title="Bullet List">• List</button>
+                        <button type="button" data-command="insertOrderedList" title="Numbered List">1. List</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-action="link" title="Insert Link">🔗</button>
+                        <button type="button" data-action="image" title="Insert Image">🖼</button>
+                        <button type="button" data-command="insertHorizontalRule" title="Horizontal Line">―</button>
+
+                    </div>
+
+                    <div id="articleContent" class="rich-editor" contenteditable="true" role="textbox"
+                        aria-multiline="true" data-placeholder="Write your complete article here..."></div>
+
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="button" class="edit-btn" id="saveDraftBtn">
+                        Save Draft
+                    </button>
+
+                    <button type="submit" class="new-article-btn">
+                        Publish Article
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <script src="editor.js"></script>
+    <script type="module" src="article-firebase.js"></script>
+    <script type="module" src="categories-loader.js"></script>
+
+</body>
+
+</html>

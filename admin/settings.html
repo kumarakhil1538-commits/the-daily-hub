@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - The Daily Hub Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="settings-page">
+
+        <header class="admin-header">
+            <h1>Website Settings</h1>
+            <p>Manage your website information</p>
+            <a href="index.html">← Back to Dashboard</a>
+        </header>
+
+        <main class="settings-container">
+
+            <form id="settingsForm">
+
+                <div class="settings-group">
+                    <label for="siteName">Website Name</label>
+                    <input type="text" id="siteName" placeholder="The Daily Hub" required>
+                </div>
+
+                <div class="settings-group">
+                    <label for="siteTagline">Website Tagline</label>
+                    <input type="text" id="siteTagline" placeholder="Explore. Learn. Discover." required>
+                </div>
+
+                <button type="submit" class="save-settings-btn">
+                    Save Settings
+                </button>
+
+            </form>
+
+            <p id="settingsMessage"></p>
+
+        </main>
+
+    </div>
+
+    <script src="settings.js"></script>
+
+
+    <script type="module">
+        import { auth } from "./firebase-config.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const ADMIN_UID = "sl9QeTelXJfGz9LhOPALrUc82QH3";
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user || user.uid !== ADMIN_UID) {
+                window.location.replace("login.html");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

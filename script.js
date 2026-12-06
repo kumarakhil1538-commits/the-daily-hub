@@ -1,590 +1,520 @@
+import { db } from "./admin/firebase-config.js";
 
-const articleForm = document.getElementById("articleForm");
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-if (articleForm) {
+// the daily hub - javascript
 
-    const saveDraftBtn = document.getElementById("saveDraftBtn");
+// GLOBAL VARIABLES
 
-    function saveArticle(status) {
+let allArticles = [];
+let selectedCategory = "all";
 
-        const title = document.getElementById("articleTitle").value.trim();
-        const category = document.getElementById("articleCategory").value;
-        const description = document.getElementById("articleDescription").value.trim();
-        const image = document.getElementById("articleImage").value.trim();
-        const content = document.getElementById("articleContent").value.trim();
 
-        if (!title || !category || !description || !content) {
-            alert("Please fill in all required fields.");
-            return;
-        }
+// footer year
 
-        const article = {
-            id: Date.now(),
-            title: title,
-            category: category,
-            description: description,
-            image: image,
-            content: content,
-            date: new Date().toISOString().split("T")[0],
-            status: status
-        };
+const copyright = document.querySelector(".copyright");
 
-        let articles = JSON.parse(localStorage.getItem("adminArticles")) || [];
-
-        articles.push(article);
-
-        localStorage.setItem("adminArticles", JSON.stringify(articles));
-
-        if (status === "draft") {
-            alert("Article saved as draft!");
-        } else {
-            alert("Article published in admin preview!");
-        }
-
-        articleForm.reset();
-    }
-
-    saveDraftBtn.addEventListener("click", function () {
-        saveArticle("draft");
-    });
-
-    articleForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        saveArticle("published");
-    });
-
+if (copyright) {
+    copyright.textContent =
+        `© ${new Date().getFullYear()} The Daily Hub. All rights reserved.`;
 }
 
 
-/* Admin Dashboard: Load Saved Articles */
+// load articles
 
-const articlesTable = document.getElementById("articlesTable");
 
-if (articlesTable) {
+async function loadArticles() {
 
-    function loadDashboardArticles() {
+    const articleGrid = document.querySelector(".article-grid");
 
-        const articles = JSON.parse(
-            localStorage.getItem("adminArticles")
-        ) || [];
+    if (!articleGrid) return;
 
-        const published = articles.filter(
-            article => article.status === "published"
+    try {
+
+        const articlesQuery = query(
+            collection(db, "articles"),
+            where("status", "==", "published")
         );
 
-        const drafts = articles.filter(
-            article => article.status === "draft"
-        );
+        const snapshot = await getDocs(articlesQuery);
 
-        const categories = [...new Set(
-            articles.map(article => article.category)
-        )];
-
-        document.getElementById("totalArticles").textContent =
-            articles.length;
-
-        document.getElementById("publishedArticles").textContent =
-            published.length;
-
-        document.getElementById("draftArticles").textContent =
-            drafts.length;
-
-        document.getElementById("totalCategories").textContent =
-            categories.length;
-
-
-        // Show latest articles first
-        articles.sort((a, b) => b.id - a.id);
-
-        // Clear sample rows
-        articlesTable.innerHTML = "";
-
-
-        if (articles.length === 0) {
-
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
-
-            cell.colSpan = 5;
-            cell.textContent = "No articles saved yet.";
-
-            row.appendChild(cell);
-            articlesTable.appendChild(row);
-
-            return;
-        }
-
-
-        // Display latest 5 articles
-        articles.slice(0, 5).forEach(article => {
-
-            const row = document.createElement("tr");
-
-            const titleCell = document.createElement("td");
-            titleCell.textContent = article.title;
-
-            const categoryCell = document.createElement("td");
-            categoryCell.textContent = article.category;
-
-            const dateCell = document.createElement("td");
-            dateCell.textContent = article.date;
-
-            const statusCell = document.createElement("td");
-
-            const statusBadge = document.createElement("span");
-            statusBadge.classList.add("status");
-
-            if (article.status === "published") {
-                statusBadge.classList.add("published");
-                statusBadge.textContent = "Published";
-            } else {
-                statusBadge.classList.add("draft");
-                statusBadge.textContent = "Draft";
-            }
-
-            statusCell.appendChild(statusBadge);
-
-
-            const actionCell = document.createElement("td");
-
-            const editButton = document.createElement("button");
-            editButton.classList.add("edit-btn");
-            editButton.textContent = "Edit";
-
-
-            editButton.addEventListener("click", function () {
-                window.location.href = "edit-article.html?id=" + article.id;
-            });
-
-
-            actionCell.appendChild(editButton);
-
-
-            row.appendChild(titleCell);
-            row.appendChild(categoryCell);
-            row.appendChild(dateCell);
-            row.appendChild(statusCell);
-            row.appendChild(actionCell);
-
-            articlesTable.appendChild(row);
-
-        });
-
-    }
-
-    loadDashboardArticles();
-
-}
-
-/* All Articles Page */
-
-const allArticlesTable = document.getElementById("allArticlesTable");
-
-if (allArticlesTable) {
-
-    function loadAllArticles() {
-
-        let articles = JSON.parse(
-            localStorage.getItem("adminArticles")
-        ) || [];
+        allArticles = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
 
         // Latest articles first
-        articles.sort((a, b) => b.id - a.id);
+        allArticles.sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
 
-        allArticlesTable.innerHTML = "";
+        updateFeaturedArticle();
+        displayArticles(allArticles);
+        updatePopularPosts();
+        updateRecentPosts();
 
-        if (articles.length === 0) {
+    } catch (error) {
 
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
+        console.error("Firebase article loading error:", error);
 
-            cell.colSpan = 5;
-            cell.textContent = "No articles saved yet.";
-
-            row.appendChild(cell);
-            allArticlesTable.appendChild(row);
-
-            return;
-        }
-
-        articles.forEach(article => {
-
-            const row = document.createElement("tr");
-
-            const titleCell = document.createElement("td");
-            titleCell.textContent = article.title;
-
-            const categoryCell = document.createElement("td");
-            categoryCell.textContent = article.category;
-
-            const dateCell = document.createElement("td");
-            dateCell.textContent = article.date;
-
-            const statusCell = document.createElement("td");
-
-            const statusBadge = document.createElement("span");
-            statusBadge.classList.add("status");
-
-            if (article.status === "published") {
-                statusBadge.classList.add("published");
-                statusBadge.textContent = "Published";
-            } else {
-                statusBadge.classList.add("draft");
-                statusBadge.textContent = "Draft";
-            }
-
-            statusCell.appendChild(statusBadge);
-
-            const actionCell = document.createElement("td");
-
-            const deleteButton = document.createElement("button");
-            deleteButton.classList.add("edit-btn");
-            deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", function () {
-
-                const confirmDelete = confirm(
-                    "Are you sure you want to delete this article?"
-                );
-
-                if (!confirmDelete) {
-                    return;
-                }
-
-                const updatedArticles = articles.filter(
-                    item => item.id !== article.id
-                );
-
-                localStorage.setItem(
-                    "adminArticles",
-                    JSON.stringify(updatedArticles)
-                );
-
-                loadAllArticles();
-
-            });
-
-            actionCell.appendChild(deleteButton);
-
-            row.appendChild(titleCell);
-            row.appendChild(categoryCell);
-            row.appendChild(dateCell);
-            row.appendChild(statusCell);
-            row.appendChild(actionCell);
-
-            allArticlesTable.appendChild(row);
-
-        });
+        articleGrid.textContent =
+            "Articles could not be loaded. Please try again.";
 
     }
-
-    loadAllArticles();
-
 }
 
 
-/* Edit Article Page */
 
-const editArticleForm = document.getElementById("editArticleForm");
+// feature article 
 
-if (editArticleForm) {
 
-    const params = new URLSearchParams(window.location.search);
-    const articleId = Number(params.get("id"));
 
-    let articles = JSON.parse(
-        localStorage.getItem("adminArticles")
-    ) || [];
+function updateFeaturedArticle() {
 
-    const article = articles.find(
-        item => item.id === articleId
+    const featured = allArticles[0];
+
+    if (!featured) return;
+
+    const image = document.querySelector(".featured-image img");
+    const category = document.querySelector(".featured-info .post-category");
+    const title = document.querySelector(".featured-info h2");
+    const description = document.querySelector(".featured-info p");
+    const link = document.querySelector(".featured-info .read-more");
+
+    if (image) {
+        image.src = featured.image || "images/ai.jpeg";
+        image.alt = featured.title || "Featured article";
+    }
+
+    if (category) {
+        category.textContent = featured.category || "General";
+    }
+
+    if (title) {
+        title.textContent = featured.title || "Featured Article";
+    }
+
+    if (description) {
+        description.textContent = featured.description || "";
+    }
+
+    if (link) {
+        link.href = `article.html?id=${encodeURIComponent(featured.id)}`;
+        link.textContent = "Read More →";
+        link.style.display = "inline-block";
+    }
+}
+
+
+// ===== DISPLAY ARTICLES =====
+
+function displayArticles(articles) {
+
+    const articleGrid = document.querySelector(".article-grid");
+
+    if (!articleGrid) return;
+
+    articleGrid.innerHTML = "";
+
+    // Featured article ko latest list mein repeat nahi karna
+    const featured = allArticles[0];
+
+    const filteredArticles = articles.filter(article =>
+        !featured || article.id !== featured.id
     );
 
-    if (!article) {
+    if (filteredArticles.length === 0) {
 
-        alert("Article not found!");
-        window.location.href = "articles.html";
+        articleGrid.textContent = "No articles found.";
 
-    } else {
+        return;
 
-        // Load saved article details into the form
+    }
 
-        document.getElementById("editTitle").value = article.title;
-        document.getElementById("editCategory").value = article.category;
-        document.getElementById("editDescription").value = article.description;
-        document.getElementById("editImage").value = article.image || "";
-        document.getElementById("editContent").value = article.content;
+    filteredArticles.forEach(article => {
+
+        const card = document.createElement("article");
+        card.className = "article-card";
+
+        card.style.cursor = "pointer";
+
+        card.addEventListener("click", function (event) {
+            if (event.target.closest("a")) return;
+
+            window.location.href =
+                `article.html?id=${encodeURIComponent(article.id)}`;
+        });
+
+        // Article Image
+        const image = document.createElement("img");
+
+        image.className = "article-image";
+        image.src = article.image || "images/ai.jpg";
+        image.alt = article.title || "Article cover";
+        image.loading = "lazy";
+
+        image.onerror = function () {
+            this.style.display = "none";
+        };
 
 
-        // Save edited article
+        // Article Information
+        const info = document.createElement("div");
 
-        editArticleForm.addEventListener("submit", function (event) {
+        info.className = "article-info";
 
-            event.preventDefault();
 
-            article.title = document.getElementById("editTitle").value.trim();
-            article.category = document.getElementById("editCategory").value;
-            article.description = document.getElementById("editDescription").value.trim();
-            article.image = document.getElementById("editImage").value.trim();
-            article.content = document.getElementById("editContent").value.trim();
+        // Category
+        const category = document.createElement("span");
 
-            localStorage.setItem(
-                "adminArticles",
-                JSON.stringify(articles)
+        category.textContent = article.category || "General";
+
+
+        // Title
+        const title = document.createElement("h3");
+
+        title.textContent = article.title || "Untitled Article";
+
+
+        // Description
+        const description = document.createElement("p");
+
+        description.textContent =
+            article.description || "Read this article to learn more.";
+
+
+        // Read More Link
+        info.append(category, title, description);
+
+        const link = document.createElement("a");
+
+        link.href = `article.html?id=${encodeURIComponent(article.id)}`;
+        link.textContent = "Read More →";
+
+        info.appendChild(link);
+
+        card.append(image, info);
+
+        articleGrid.appendChild(card);
+
+    });
+
+}
+
+
+// ===== SEARCH ARTICLES =====
+
+function searchArticles() {
+
+    const mainSearch = document.getElementById("searchInput");
+    const sidebarSearch = document.querySelector(".sidebar-search input");
+
+    const searchValue = (
+        mainSearch ? mainSearch.value : ""
+    ).toLowerCase().trim();
+
+    const filteredArticles = allArticles.filter(article => {
+
+        const category = (article.category || "").toLowerCase();
+
+        const title = (article.title || "").toLowerCase();
+
+        const description = (article.description || "").toLowerCase();
+
+        const matchesSearch =
+            title.includes(searchValue) ||
+            category.includes(searchValue) ||
+            description.includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory.toLowerCase();
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    displayArticles(filteredArticles);
+
+}
+
+
+// ===== CONNECT BOTH SEARCH BOXES =====
+
+const mainSearch = document.getElementById("searchInput");
+
+const sidebarSearch = document.querySelector(".sidebar-search input");
+
+
+if (mainSearch) {
+
+    mainSearch.addEventListener("input", function () {
+
+        if (sidebarSearch) {
+            sidebarSearch.value = this.value;
+        }
+
+        searchArticles();
+
+    });
+
+}
+
+
+if (sidebarSearch) {
+
+    sidebarSearch.addEventListener("input", function () {
+
+        if (mainSearch) {
+            mainSearch.value = this.value;
+        }
+
+        searchArticles();
+
+    });
+
+}
+
+
+// ===== CATEGORY FILTERING =====
+
+function filterByCategory(category) {
+
+    selectedCategory = category.toLowerCase();
+
+    // Clear search boxes
+    if (mainSearch) {
+        mainSearch.value = "";
+    }
+
+    if (sidebarSearch) {
+        sidebarSearch.value = "";
+    }
+
+    searchArticles();
+
+    // Scroll to latest articles
+    const latest = document.getElementById("latest");
+
+    if (latest) {
+        latest.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+}
+
+
+// ===== NAVIGATION CATEGORY LINKS =====
+
+const navbarLinks = document.querySelectorAll(".navbar a");
+
+navbarLinks.forEach(link => {
+
+    link.addEventListener("click", function (event) {
+
+        const text = this.textContent.trim().toLowerCase();
+
+        if (text === "home") {
+
+            selectedCategory = "all";
+
+            if (mainSearch) mainSearch.value = "";
+            if (sidebarSearch) sidebarSearch.value = "";
+
+            displayArticles(allArticles);
+
+            document.querySelectorAll(".navbar a").forEach(item =>
+                item.classList.remove("active")
             );
 
-            alert("Article updated successfully!");
+            this.classList.add("active");
 
-            window.location.href = "articles.html";
+            return;
 
-        });
-
-    }
-
-}
-
-
-/* Categories Management */
-
-const categoryForm = document.getElementById("categoryForm");
-const categoriesTable = document.getElementById("categoriesTable");
-
-if (categoryForm && categoriesTable) {
-
-    function getCategories() {
-        return JSON.parse(
-            localStorage.getItem("adminCategories")
-        ) || [
-            { name: "Technology", description: "Technology articles" },
-            { name: "Education", description: "Educational articles" },
-            { name: "AI & Tools", description: "AI tools and guides" },
-            { name: "Business", description: "Business related articles" },
-            { name: "Lifestyle", description: "Lifestyle tips and ideas" },
-            { name: "General Knowledge", description: "Useful knowledge" }
-        ];
-    }
-
-    function saveCategories(categories) {
-        localStorage.setItem(
-            "adminCategories",
-            JSON.stringify(categories)
-        );
-    }
-
-    function displayCategories() {
-
-        const categories = getCategories();
-
-        // Save initial categories if not stored yet
-        if (!localStorage.getItem("adminCategories")) {
-            saveCategories(categories);
         }
 
-        categoriesTable.innerHTML = "";
+        if (text === "more articles") {
 
-        categories.forEach((category, index) => {
+            selectedCategory = "all";
 
-            const row = document.createElement("tr");
+            if (mainSearch) mainSearch.value = "";
+            if (sidebarSearch) sidebarSearch.value = "";
 
-            const nameCell = document.createElement("td");
-            nameCell.textContent = category.name;
+            displayArticles(allArticles);
 
-            const descriptionCell = document.createElement("td");
-            descriptionCell.textContent = category.description || "—";
+            return;
 
-            const actionCell = document.createElement("td");
-
-            const deleteButton = document.createElement("button");
-            deleteButton.className = "edit-btn";
-            deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", function () {
-
-                if (!confirm("Delete this category?")) {
-                    return;
-                }
-
-                const updatedCategories = getCategories();
-                updatedCategories.splice(index, 1);
-
-                saveCategories(updatedCategories);
-                displayCategories();
-
-            });
-
-            actionCell.appendChild(deleteButton);
-
-            row.appendChild(nameCell);
-            row.appendChild(descriptionCell);
-            row.appendChild(actionCell);
-
-            categoriesTable.appendChild(row);
-
-        });
-    }
-
-    categoryForm.addEventListener("submit", function (event) {
+        }
 
         event.preventDefault();
 
-        const name = document.getElementById("categoryName")
-            .value.trim();
+        filterByCategory(text === "ai & tools" ? "AI & Tools" : text);
 
-        const description = document.getElementById("categoryDescription")
-            .value.trim();
-
-        if (!name) {
-            alert("Please enter a category name.");
-            return;
-        }
-
-        const categories = getCategories();
-
-        const alreadyExists = categories.some(
-            category => category.name.toLowerCase() === name.toLowerCase()
+        document.querySelectorAll(".navbar a").forEach(item =>
+            item.classList.remove("active")
         );
 
-        if (alreadyExists) {
-            alert("This category already exists.");
-            return;
-        }
-
-        categories.push({
-            name: name,
-            description: description
-        });
-
-        saveCategories(categories);
-
-        categoryForm.reset();
-        displayCategories();
-
-        alert("Category added successfully!");
+        this.classList.add("active");
 
     });
 
-    displayCategories();
-}
+});
 
 
-/* Media Library */
+// ===== SIDEBAR CATEGORY LINKS =====
 
-const mediaForm = document.getElementById("mediaForm");
-const mediaGrid = document.getElementById("mediaGrid");
+const categoryLinks = document.querySelectorAll(".category-list a");
 
-if (mediaForm && mediaGrid) {
+categoryLinks.forEach(link => {
 
-    function getMediaItems() {
-        return JSON.parse(
-            localStorage.getItem("adminMedia")
-        ) || [];
-    }
-
-    function displayMediaItems() {
-
-        const mediaItems = getMediaItems();
-
-        mediaGrid.innerHTML = "";
-
-        if (mediaItems.length === 0) {
-            mediaGrid.textContent = "No images added yet.";
-            return;
-        }
-
-        mediaItems.forEach((media, index) => {
-
-            const card = document.createElement("div");
-            card.className = "media-card";
-
-            const image = document.createElement("img");
-            image.src = media.path;
-            image.alt = media.name;
-            image.onerror = function () {
-                image.alt = "Image could not be loaded";
-            };
-
-            const info = document.createElement("div");
-            info.className = "media-card-info";
-
-            const title = document.createElement("h3");
-            title.textContent = media.name;
-
-            const path = document.createElement("p");
-            path.textContent = media.path;
-
-            const copyButton = document.createElement("button");
-            copyButton.textContent = "Copy Path";
-
-            copyButton.addEventListener("click", function () {
-                navigator.clipboard.writeText(media.path)
-                    .then(() => alert("Image path copied!"))
-                    .catch(() => alert("Please copy this path manually: " + media.path));
-            });
-
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            deleteButton.style.marginLeft = "8px";
-
-            deleteButton.addEventListener("click", function () {
-
-                if (!confirm("Remove this image path from the Media Library?")) {
-                    return;
-                }
-
-                const updatedMedia = getMediaItems();
-                updatedMedia.splice(index, 1);
-
-                localStorage.setItem(
-                    "adminMedia",
-                    JSON.stringify(updatedMedia)
-                );
-
-                displayMediaItems();
-            });
-
-            info.appendChild(title);
-            info.appendChild(path);
-            info.appendChild(copyButton);
-            info.appendChild(deleteButton);
-
-            card.appendChild(image);
-            card.appendChild(info);
-
-            mediaGrid.appendChild(card);
-
-        });
-    }
-
-    mediaForm.addEventListener("submit", function (event) {
+    link.addEventListener("click", function (event) {
 
         event.preventDefault();
 
-        const name = document.getElementById("mediaName").value.trim();
-        const path = document.getElementById("mediaPath").value.trim();
+        const text = this.textContent.trim();
 
-        if (!name || !path) {
-            alert("Please enter the image name and path.");
-            return;
-        }
+        const category = text.replace(/^[^\w]+/, "").trim();
 
-        const mediaItems = getMediaItems();
-
-        mediaItems.push({
-            name: name,
-            path: path
-        });
-
-        localStorage.setItem(
-            "adminMedia",
-            JSON.stringify(mediaItems)
-        );
-
-        mediaForm.reset();
-        displayMediaItems();
-
-        alert("Image path added to Media Library!");
+        filterByCategory(category);
 
     });
 
-    displayMediaItems();
+});
+
+
+// ===== POPULAR POSTS =====
+
+
+function updatePopularPosts() {
+
+    const widgets = document.querySelectorAll(".sidebar-widget");
+
+    let popularWidget = null;
+
+    widgets.forEach(widget => {
+
+        const heading = widget.querySelector("h3");
+
+        if (
+            heading &&
+            heading.textContent.trim() === "Popular Posts"
+        ) {
+            popularWidget = widget;
+        }
+
+    });
+
+    if (!popularWidget) return;
+
+    popularWidget.querySelectorAll(".popular-post").forEach(post =>
+        post.remove()
+    );
+
+    // Display latest 3 published articles
+    allArticles.slice(0, 3).forEach(article => {
+
+        const post = document.createElement("div");
+
+        post.className = "popular-post";
+        post.style.cursor = "pointer";
+
+        const image = document.createElement("img");
+
+        image.src = article.image || "images/ai.jpeg";
+        image.alt = article.title || "Article image";
+        image.loading = "lazy";
+
+        image.onerror = function () {
+            this.style.display = "none";
+        };
+
+        const info = document.createElement("div");
+
+        const link = document.createElement("a");
+
+        link.href = `article.html?id=${encodeURIComponent(article.id)}`;
+        link.textContent = article.title || "Untitled Article";
+
+        const category = document.createElement("span");
+
+        category.textContent = article.category || "General";
+
+        info.append(link, category);
+
+        post.append(image, info);
+
+        post.addEventListener("click", function (event) {
+            if (event.target.closest("a")) return;
+
+            window.location.href = link.href;
+        });
+
+        popularWidget.appendChild(post);
+
+    });
+
 }
+
+
+
+// ===== RECENT POSTS =====
+
+
+function updateRecentPosts() {
+
+    const widgets = document.querySelectorAll(".sidebar-widget");
+
+    let recentWidget = null;
+
+    widgets.forEach(widget => {
+
+        const heading = widget.querySelector("h3");
+
+        if (
+            heading &&
+            heading.textContent.trim() === "Recent Posts"
+        ) {
+            recentWidget = widget;
+        }
+
+    });
+
+    if (!recentWidget) return;
+
+    const list = recentWidget.querySelector(".recent-posts");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    // Display latest 5 published articles
+    allArticles.slice(0, 5).forEach(article => {
+
+        const item = document.createElement("li");
+
+        const link = document.createElement("a");
+
+        link.href = `article.html?id=${encodeURIComponent(article.id)}`;
+        link.textContent = article.title || "Untitled Article";
+
+        item.appendChild(link);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+
+// ===== START WEBSITE =====
+
+loadArticles();
+
+console.log("The Daily Hub is ready!");

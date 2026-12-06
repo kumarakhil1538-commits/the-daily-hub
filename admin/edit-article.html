@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Article | The Daily Hub Admin</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Edit Article</h1>
+                <p> Update your saved article.</p>
+            </div>
+
+            <a href="articles.html" class="edit-btn">
+                ← Back to Articles
+            </a>
+        </header>
+
+        <section class="artciles-section">
+            <form id="editArticleForm">
+
+                <div class="form-group">
+                    <label for="editTitle">Article Title</label>
+                    <input type="text" id="editTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCategory">Category</label>
+                    <select id="editCategory" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescription">Short Description</label>
+                    <textarea id="editDescription" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editImage">Article Image Path</label>
+                    <input type="text" id="editImage">
+                </div>
+
+                <div class="form-group">
+                    <label>Article Content</label>
+
+                    <div class="editor-toolbar">
+
+                        <button type="button" data-command="undo">↶</button>
+                        <button type="button" data-command="redo">↷</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <select id="formatBlock">
+                            <option value="P">Normal</option>
+                            <option value="H1">Heading 1</option>
+                            <option value="H2">Heading 2</option>
+                            <option value="H3">Heading 3</option>
+                            <option value="BLOCKQUOTE">Quote</option>
+                        </select>
+
+                        <select id="fontSize">
+                            <option value="3">Normal Size</option>
+                            <option value="2">Small</option>
+                            <option value="4">Large</option>
+                            <option value="5">Extra Large</option>
+                            <option value="6">Huge</option>
+                        </select>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="bold"><b>B</b></button>
+                        <button type="button" data-command="italic"><i>I</i></button>
+                        <button type="button" data-command="underline"><u>U</u></button>
+                        <button type="button" data-command="strikeThrough"><s>S</s></button>
+
+                        <input type="color" id="textColor" value="#000000">
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="justifyLeft">☰</button>
+                        <button type="button" data-command="justifyCenter">≡</button>
+                        <button type="button" data-command="justifyRight">☷</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-command="insertUnorderedList">• List</button>
+                        <button type="button" data-command="insertOrderedList">1. List</button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <button type="button" data-action="link">🔗</button>
+                        <button type="button" data-action="image">🖼</button>
+                        <button type="button" data-command="insertHorizontalRule">―</button>
+
+                    </div>
+
+                    <div id="articleContent" class="rich-editor" contenteditable="true" role="textbox"
+                        aria-multiline="true" data-placeholder="Write your article here..."></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="new-article-btn" id="updateArticleBtn">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <script src="editor.js"></script>
+    <script type="module" src="edit-article-firebase.js"></script>
+    <script type="module" src="categories-loader.js"></script>
+
+</body>
+
+</html>
