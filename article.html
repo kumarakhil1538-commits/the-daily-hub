@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -30,6 +31,7 @@
             font-size: 32px;
             line-height: 1.4;
             margin: 15px 0;
+            color: #172033;
         }
 
         .article-meta {
@@ -40,7 +42,8 @@
         .article-content {
             font-size: 18px;
             line-height: 1.9;
-            white-space: pre-wrap;
+            color: #333;
+            overflow-wrap: anywhere;
         }
 
         .article-content h1,
@@ -68,7 +71,8 @@
             margin: 0 0 18px;
         }
 
-        .article-content ul {
+        .article-content ul,
+        .article-content ol {
             padding-left: 25px;
             margin-bottom: 20px;
         }
@@ -77,8 +81,23 @@
             margin-bottom: 8px;
         }
 
-        .article-content strong {
+        .article-content strong,
+        .article-content b {
             font-weight: 700;
+            color: #111827;
+        }
+
+        .article-content em,
+        .article-content i {
+            font-style: italic;
+        }
+
+        .article-content u {
+            text-decoration: underline;
+        }
+
+        .article-content a {
+            color: #2563eb;
         }
 
         .back-link {
@@ -86,6 +105,10 @@
             margin-bottom: 20px;
             color: #2563eb;
             text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
         }
 
         @media (max-width: 600px) {
@@ -97,6 +120,10 @@
             .article-page h1 {
                 font-size: 25px;
             }
+
+            .article-content {
+                font-size: 16px;
+            }
         }
     </style>
 </head>
@@ -104,24 +131,35 @@
 <body>
 
     <main class="article-page">
-        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
 
         <div id="articleDetails">
             <h2>Loading article...</h2>
         </div>
+
     </main>
 
     <script type="module">
+
         import { db } from "./admin/firebase-config.js";
+
         import {
             doc,
             getDoc
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+
         const articleDetails = document.getElementById("articleDetails");
 
+
+        // Escape plain text safely
         function escapeHtml(text) {
-            return text.replace(/[&<>"']/g, function (char) {
+
+            return String(text).replace(/[&<>"']/g, function (char) {
+
                 const entities = {
                     "&": "&amp;",
                     "<": "&lt;",
@@ -131,139 +169,298 @@
                 };
 
                 return entities[char];
+
             });
+
         }
 
+
+        // Format Markdown inline text
         function formatInline(text) {
+
             return escapeHtml(text)
                 .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
                 .replace(/\*(.*?)\*/g, "<em>$1</em>");
+
         }
 
+
+        // Format article content
         function formatArticleContent(content) {
-            const lines = content.replace(/\r\n?/g, "\n").split("\n");
+
+            if (!content) return "";
+
+            const trimmedContent = content.trim();
+
+            // Detect existing HTML content
+            const hasHTML = /<\/?(h[1-6]|p|strong|b|em|i|u|ul|ol|li|br|blockquote)\b/i.test(trimmedContent);
+
+            if (hasHTML) {
+
+                const template = document.createElement("template");
+
+                template.innerHTML = trimmedContent;
+
+                // Remove unsafe elements
+                template.content.querySelectorAll(
+                    "script, style, iframe, object, embed, form"
+                ).forEach(element => element.remove());
+
+                // Remove unsafe attributes
+                template.content.querySelectorAll("*").forEach(element => {
+
+                    [...element.attributes].forEach(attribute => {
+
+                        const name = attribute.name.toLowerCase();
+                        const value = attribute.value.trim();
+
+                        if (
+                            name.startsWith("on") ||
+                            (
+                                ["href", "src", "xlink:href"].includes(name) &&
+                                /^\s*(javascript|data):/i.test(value)
+                            )
+                        ) {
+
+                            element.removeAttribute(attribute.name);
+
+                        }
+
+                    });
+
+                });
+
+                return template.innerHTML;
+
+            }
+
+
+            // Markdown formatting
+            const lines = trimmedContent
+                .replace(/\r\n?/g, "\n")
+                .split("\n");
 
             let html = "";
             let paragraph = [];
             let inList = false;
 
+
             function closeParagraph() {
+
                 if (paragraph.length > 0) {
-                    html += "<p>" + paragraph.map(formatInline).join("<br>") + "</p>";
+
+                    html += "<p>" +
+                        paragraph.map(formatInline).join("<br>") +
+                        "</p>";
+
                     paragraph = [];
+
                 }
+
             }
+
 
             function closeList() {
+
                 if (inList) {
+
                     html += "</ul>";
                     inList = false;
+
                 }
+
             }
 
+
             for (const line of lines) {
+
                 const trimmed = line.trim();
 
                 if (!trimmed) {
+
                     closeParagraph();
                     closeList();
+
                     continue;
+
                 }
 
+
+                // Headings
                 const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
 
                 if (heading) {
+
                     closeParagraph();
                     closeList();
 
                     const level = heading[1].length;
+
                     html += `<h${level}>${formatInline(heading[2])}</h${level}>`;
+
                     continue;
+
                 }
 
+
+                // Bullet lists
                 const listItem = trimmed.match(/^-\s+(.+)$/);
 
                 if (listItem) {
+
                     closeParagraph();
 
                     if (!inList) {
+
                         html += "<ul>";
                         inList = true;
+
                     }
 
                     html += `<li>${formatInline(listItem[1])}</li>`;
+
                     continue;
+
                 }
 
+
                 closeList();
+
                 paragraph.push(trimmed);
+
             }
+
 
             closeParagraph();
             closeList();
 
             return html;
+
         }
 
+
+
+        // Load article from Firebase
         async function loadArticle() {
+
             const params = new URLSearchParams(window.location.search);
+
             const articleId = params.get("id");
 
+
             if (!articleId) {
-                articleDetails.textContent = "Article ID was not provided.";
+
+                articleDetails.textContent =
+                    "Article ID was not provided.";
+
                 return;
+
             }
 
+
             try {
+
                 const articleRef = doc(db, "articles", articleId);
+
                 const articleSnap = await getDoc(articleRef);
 
+
                 if (!articleSnap.exists()) {
-                    articleDetails.textContent = "Article not found.";
+
+                    articleDetails.textContent =
+                        "Article not found.";
+
                     return;
+
                 }
+
 
                 const article = articleSnap.data();
 
+
+                // Only published articles
                 if (article.status !== "published") {
-                    articleDetails.textContent = "This article is not available.";
+
+                    articleDetails.textContent =
+                        "This article is not available.";
+
                     return;
+
                 }
 
-                document.title = article.title + " - The Daily Hub";
 
+                // Update page title
+                document.title =
+                    (article.title || "Article") + " - The Daily Hub";
+
+
+                // Create article layout
                 articleDetails.innerHTML = `
+
                     <span class="article-meta">
-                        ${article.category || "General"} |
-                        ${article.date || ""}
+                        ${escapeHtml(article.category || "General")} |
+                        ${escapeHtml(article.date || "")}
                     </span>
 
                     <h1></h1>
 
                     <p class="article-meta"></p>
 
-                    ${article.image ? `<img src="${article.image}" alt="">` : ""}
+                    ${article.image ? `<img id="articleImage" alt="">` : ""}
 
                     <div class="article-content"></div>
+
                 `;
 
-                articleDetails.querySelector("h1").textContent = article.title || "";
+
+                // Set article title
+                articleDetails.querySelector("h1").textContent =
+                    article.title || "";
+
+
+                // Set description
                 articleDetails.querySelector("p.article-meta").textContent =
                     article.description || "";
 
+
+                // Set image safely
+                if (article.image) {
+
+                    const image = articleDetails.querySelector("#articleImage");
+
+                    image.src = article.image;
+                    image.alt = article.title || "Article image";
+
+                    image.onerror = function () {
+                        this.style.display = "none";
+                    };
+
+                }
+
+
+                // Display formatted content
                 articleDetails.querySelector(".article-content").innerHTML =
                     formatArticleContent(article.content || "");
 
+
             } catch (error) {
+
                 console.error("Article loading error:", error);
+
                 articleDetails.textContent =
                     "Article could not be loaded. Please try again.";
+
             }
+
         }
 
+
+        // Start loading
         loadArticle();
+
     </script>
 
 </body>
 
 </html>
+
