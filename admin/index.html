@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,7 +20,7 @@
 
             <div class="brand">
                 <h2>The Daily Hub</h2>
-                <span>ADMIN PANEl</span>
+                <span>ADMIN PANEL</span>
             </div>
 
             <nav class="sidebar-nav">
@@ -32,6 +33,9 @@
                 <a href="messages.html">Contact Messages</a>
                 <a href="settings.html">Settings</a>
 
+                <!-- AI Manager -->
+                <a href="ai-manager.html">AI Manager</a>
+
                 <button id="logoutBtn" class="sidebar-logout" type="button">
                     Logout
                 </button>
@@ -43,8 +47,6 @@
             </a>
 
         </aside>
-
-
 
         <!-- Main content -->
         <main class="main-content">
@@ -64,8 +66,6 @@
 
             </header>
 
-
-
             <!-- Dashboard Welcome -->
             <section class="Welcome-section">
 
@@ -74,15 +74,11 @@
                     <p>Manage your website and articles from one place.</p>
                 </div>
 
-
                 <a href="add-article.html" class="new-article-btn">
                     + Create New Article
                 </a>
 
-
             </section>
-
-
 
             <!-- Statistics -->
             <section class="stats-grid">
@@ -113,7 +109,6 @@
 
             </section>
 
-
             <!-- Recent Articles -->
             <section class="articles-section">
 
@@ -123,7 +118,7 @@
                         <p>Manage your latest blog posts.</p>
                     </div>
 
-                    <a href="#">View All</a>
+                    <a href="articles.html">View All</a>
                 </div>
 
                 <div class="table-container">
@@ -169,10 +164,10 @@
         </main>
 
     </div>
+
     <script src="script.js"></script>
     <script type="module" src="admin-auth.js"></script>
     <script type="module" src="articles-firebase.js"></script>
-
 
     <script type="module">
         import { auth } from "./firebase-config.js";
@@ -193,7 +188,6 @@
             }
         });
     </script>
-
 
 </body>
 

@@ -5,6 +5,7 @@ import {
     collection,
     getDocs,
     deleteDoc,
+    updateDoc,
     doc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -38,7 +39,7 @@ async function loadFirebaseArticles() {
 
         if (draftCount) {
             draftCount.textContent =
-                articles.filter(a => a.status === "draft").length;
+                articles.filter(a => a.status !== "published").length;
         }
 
         if (categoryCount) {
@@ -91,7 +92,6 @@ async function loadFirebaseArticles() {
                     '<tr><td colspan="5">No articles saved yet.</td></tr>';
             }
 
-
             articles.forEach(article => {
                 const row = document.createElement("tr");
 
@@ -109,8 +109,57 @@ async function loadFirebaseArticles() {
 
                 const action = document.createElement("td");
 
+                // Publish Button - Draft Articles Only
+                if (article.status !== "published") {
+                    const publishButton = document.createElement("button");
+
+                    publishButton.textContent = "Publish";
+                    publishButton.className = "edit-btn";
+                    publishButton.style.marginRight = "8px";
+                    publishButton.style.background = "#16834a";
+                    publishButton.style.color = "#ffffff";
+                    publishButton.style.border = "1px solid #16834a";
+
+                    publishButton.addEventListener("click", async () => {
+                        const confirmed = confirm(
+                            "Are you sure you want to publish this article?"
+                        );
+
+                        if (!confirmed) return;
+
+                        publishButton.disabled = true;
+                        publishButton.textContent = "Publishing...";
+
+                        try {
+                            await updateDoc(
+                                doc(db, "articles", article.id),
+                                {
+                                    status: "published"
+                                }
+                            );
+
+                            alert("Article published successfully!");
+
+                            await loadFirebaseArticles();
+
+                        } catch (error) {
+                            console.error("Publish error:", error);
+
+                            alert(
+                                "Could not publish article: " + error.message
+                            );
+
+                            publishButton.disabled = false;
+                            publishButton.textContent = "Publish";
+                        }
+                    });
+
+                    action.appendChild(publishButton);
+                }
+
                 // Edit Button
                 const editButton = document.createElement("button");
+
                 editButton.textContent = "Edit";
                 editButton.className = "edit-btn";
                 editButton.style.marginRight = "8px";
@@ -124,11 +173,14 @@ async function loadFirebaseArticles() {
 
                 // Delete Button
                 const deleteButton = document.createElement("button");
+
                 deleteButton.textContent = "Delete";
                 deleteButton.className = "edit-btn";
 
                 deleteButton.addEventListener("click", async () => {
-                    if (!confirm("Are you sure you want to delete this article?")) {
+                    if (!confirm(
+                        "Are you sure you want to delete this article?"
+                    )) {
                         return;
                     }
 
@@ -136,11 +188,18 @@ async function loadFirebaseArticles() {
 
                     try {
                         await deleteDoc(doc(db, "articles", article.id));
+
                         alert("Article deleted successfully!");
-                        loadFirebaseArticles();
+
+                        await loadFirebaseArticles();
+
                     } catch (error) {
                         console.error(error);
-                        alert("Could not delete article: " + error.message);
+
+                        alert(
+                            "Could not delete article: " + error.message
+                        );
+
                         deleteButton.disabled = false;
                     }
                 });
@@ -150,11 +209,11 @@ async function loadFirebaseArticles() {
                 row.append(title, category, date, status, action);
                 allTable.appendChild(row);
             });
-
         }
 
     } catch (error) {
         console.error("Firebase articles loading error:", error);
+
         alert("Articles could not be loaded: " + error.message);
     }
 }

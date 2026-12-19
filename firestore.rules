@@ -1,0 +1,70 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'sl9QeTelXJfGz9LhOPALrUc82QH3';
+    }
+
+    match /articles/{articleId} {
+      allow read: if isAdmin()
+        || resource.data.status == 'published';
+
+      allow create, delete: if isAdmin();
+
+      allow update: if isAdmin()
+        || (
+          resource.data.status == 'published'
+          && request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly(['views'])
+          && request.resource.data.views is int
+          && request.resource.data.views
+              == resource.data.get('views', 0) + 1
+        );
+    }
+
+    match /contactMessages/{messageId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'name',
+          'email',
+          'subject',
+          'message',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'email',
+          'subject',
+          'message',
+          'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() > 0
+        && request.resource.data.subject.size() <= 150
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 3000
+        && request.resource.data.createdAt == request.time;
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /media/{mediaId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

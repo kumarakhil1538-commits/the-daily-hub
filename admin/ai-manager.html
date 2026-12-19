@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Manager | The Daily Hub</title>
+    <link rel="stylesheet" href="ai-manager.css">
+</head>
+
+<body>
+
+    <div class="ai-app">
+
+        <!-- SIDEBAR -->
+        <aside class="ai-sidebar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <h2>THE DAILY HUB</h2>
+                    <span>INTELLIGENCE SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">AI WORKSPACE</div>
+
+            <nav class="ai-nav">
+                <a href="#" class="active">◈ <span>AI Dashboard</span></a>
+                <a href="#assistant">✧ <span>Voice Assistant</span></a>
+                <a href="#reports">▤ <span>Daily Reports</span></a>
+                <a href="#trends">↗ <span>Trending Topics</span></a>
+                <a href="#writer">✎ <span>AI Article Writer</span></a>
+                <a href="#seo">⌕ <span>SEO Analysis</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>System Interface</strong>
+                        <small>Dashboard Preview</small>
+                    </div>
+                </div>
+                <a href="index.html" class="back-link">← Back to Admin Panel</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">INTELLIGENT CONTROL CENTER</div>
+                    <h1>AI Manager <span>✦</span></h1>
+                    <p>Your website intelligence, in one place.</p>
+                </div>
+
+                <div class="top-actions">
+                    <div class="connection">
+                        <span class="status-dot"></span>
+                        Interface Ready
+                    </div>
+                    <div class="profile">AI</div>
+                </div>
+            </header>
+
+            <!-- WELCOME -->
+            <section class="welcome-panel">
+                <div>
+                    <div class="eyebrow">THE DAILY HUB · AI SYSTEM</div>
+                    <h2>Your intelligent website<br>management assistant.</h2>
+                    <p>Analyze. Discover. Create. Grow.</p>
+                    <button onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">
+                        Start Conversation <span>→</span>
+                    </button>
+                </div>
+                <div class="welcome-orb">
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+                    <div class="orb-core">✦</div>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section class="stats-grid" id="reports">
+                <div class="stat-card">
+                    <span>Total Articles</span>
+                    <strong id="totalArticles">--</strong>
+                    <small>Firebase connection pending</small>
+                </div>
+                <div class="stat-card">
+                    <span>Published Articles</span>
+                    <strong id="publishedArticles">--</strong>
+                    <small>Live content</small>
+                </div>
+                <div class="stat-card">
+                    <span>Website Visitors</span>
+                    <strong>--</strong>
+                    <small>Analytics connection pending</small>
+                </div>
+                <div class="stat-card">
+                    <span>Trending Topics</span>
+                    <strong id="trendingTopicsCount">--</strong>
+                    <small id="trendingTopicsNote">Trend analysis pending</small>
+                </div>
+            </section>
+
+
+            <!-- TRENDING ARTICLES -->
+            <section class="trending-section" id="trends">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">LIVE CONTENT INTELLIGENCE</div>
+                        <h2>Most Viewed Articles</h2>
+                        <p>Your top 5 published articles by total views.</p>
+                    </div>
+
+                    <span class="preview-tag">FIREBASE ANALYTICS</span>
+                </div>
+
+                <div class="trending-card">
+
+                    <div class="trending-header">
+                        <h3>✦ Trending Articles</h3>
+                        <span id="trendingStatus">Loading...</span>
+                    </div>
+
+                    <div id="trendingList">
+                        <p>Loading article rankings...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- AI ASSISTANT -->
+            <section class="assistant-section" id="assistant">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">YOUR AI COMPANION</div>
+                        <h2>Voice AI Assistant</h2>
+                    </div>
+                    <span class="preview-tag">INTERFACE PREVIEW</span>
+                </div>
+
+                <div class="assistant-card">
+
+                    <div class="ai-visual">
+                        <div class="visual-ring ring-one"></div>
+                        <div class="visual-ring ring-two"></div>
+                        <div class="visual-ring ring-three"></div>
+                        <div class="ai-orb">✦</div>
+                        <div class="visual-caption">THE DAILY HUB AI</div>
+                        <div class="visual-subtitle">READY TO ASSIST</div>
+                    </div>
+
+                    <div class="chat-area">
+                        <div class="ai-message">
+                            <div class="message-avatar">✦</div>
+                            <div>
+                                <strong>AI Manager</strong>
+                                <p>नमस्ते! मैं The Daily Hub का AI Manager हूँ। मैं आपकी वेबसाइट की रिपोर्ट, ट्रेंडिंग
+                                    टॉपिक्स और आर्टिकल आइडियाज में मदद कर सकूँगा।</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <input type="text" id="chatInput" placeholder="Ask your AI Manager something...">
+                            <button type="button" id="sendBtn">➤</button>
+                        </div>
+
+
+                        <div class="voice-control-panel" id="voiceControlPanel">
+
+                            <div class="voice-panel-heading">
+                                <div>
+                                    <h2>Voice Core</h2>
+                                    <p>Configure your AI voice experience</p>
+                                </div>
+                                <span class="voice-core-status" id="voiceCoreStatus">
+                                    VOICE READY
+                                </span>
+                            </div>
+
+                            <div class="voice-settings">
+
+                                <div class="voice-setting">
+                                    <label for="voiceSelect">AI Voice Personality</label>
+
+                                    <select id="voiceSelect">
+                                        <option value="female">Female — Swara Neural</option>
+                                        <option value="male">Male — Kunal Neural</option>
+                                    </select>
+                                </div>
+
+                                <div class="voice-setting">
+                                    <label>Speech Language</label>
+                                    <div class="voice-language">Hindi (India) · hi-IN</div>
+                                </div>
+
+                            </div>
+
+                            <div class="voice-actions">
+                                <button type="button" id="micBtn">
+                                    🎙 Start Voice
+                                </button>
+                            </div>
+
+                            <p class="voice-status-text" id="voiceStatusText">
+                                AI voice system is ready.
+                            </p>
+
+                            <p class="voice-provider-note">
+                                Powered by Azure Speech · Futuristic AI Mode
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK TOOLS -->
+            <section class="tools-section" id="trends">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">INTELLIGENCE TOOLS</div>
+                        <h2>AI Capabilities</h2>
+                    </div>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <span>↗</span>
+                        <h3>Trending Topics</h3>
+                        <p>Discover topics gaining attention.</p>
+                    </div>
+                    <div class="tool-card" id="writer">
+                        <span>✎</span>
+                        <h3>AI Article Writer</h3>
+                        <p>Generate article ideas and drafts.</p>
+                    </div>
+                    <div class="tool-card" id="seo">
+                        <span>⌕</span>
+                        <h3>SEO Intelligence</h3>
+                        <p>Explore SEO opportunities.</p>
+                    </div>
+                    <div class="tool-card">
+                        <span>▤</span>
+                        <h3>Daily Reports</h3>
+                        <p>Understand website performance.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- AI ARTICLE WRITER STUDIO -->
+            <section class="writer-section" id="articleStudio">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">AI CONTENT GENERATION</div>
+                        <h2>AI Article Studio</h2>
+                        <p>Create intelligent content for The Daily Hub.</p>
+                    </div>
+                    <span class="preview-tag">ARTICLE GENERATOR</span>
+                </div>
+
+                <div class="writer-card">
+
+                    <div class="writer-header">
+                        <div class="writer-icon">✦</div>
+                        <div>
+                            <h3>AI Content Creator</h3>
+                            <p>Turn your ideas into structured articles.</p>
+                        </div>
+                    </div>
+
+                    <div class="writer-form">
+
+                        <div class="writer-field">
+                            <label for="articleTopic">Article Topic</label>
+                            <input type="text" id="articleTopic"
+                                placeholder="Example: Future of Artificial Intelligence">
+                        </div>
+
+                        <div class="writer-row">
+
+                            <div class="writer-field">
+                                <label for="articleLanguage">Language</label>
+                                <select id="articleLanguage">
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                            </div>
+
+                            <div class="writer-field">
+                                <label for="articleLength">Article Length</label>
+                                <select id="articleLength">
+                                    <option value="Short">Short</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Long">Long</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="button" id="generateArticleBtn">
+                            ✦ Generate Article
+                        </button>
+
+                    </div>
+
+
+                    <div class="writer-result" id="writerResult">
+
+                        <div class="writer-editor">
+
+                            <div class="writer-editor-heading">
+                                <h3>✦ Article Editor</h3>
+                                <span class="preview-tag">REVIEW & EDIT</span>
+                            </div>
+
+                            <div class="writer-field">
+                                <label for="generatedTitle">Article Title</label>
+                                <input type="text" id="generatedTitle" placeholder="Enter article title">
+                            </div>
+
+
+                            <div class="writer-field">
+                                <label for="generatedCategory">Article Category</label>
+                                <input type="text" id="generatedCategory"
+                                    placeholder="Example: Technology, Education, Lifestyle">
+                            </div>
+
+
+                            <div class="writer-field">
+                                <label for="generatedSeoTitle">SEO Title</label>
+                                <input type="text" id="generatedSeoTitle" placeholder="Enter SEO title">
+                            </div>
+
+
+                            <div class="writer-field">
+                                <label for="generatedKeywords">SEO Keywords</label>
+                                <input type="text" id="generatedKeywords"
+                                    placeholder="Example: artificial intelligence, future of AI, technology">
+                            </div>
+
+                            <div class="writer-field">
+                                <label for="generatedMeta">Meta Description</label>
+                                <textarea id="generatedMeta" rows="3"
+                                    placeholder="Write your SEO meta description"></textarea>
+                            </div>
+
+                            <div class="writer-field">
+                                <label for="generatedContent">Article Content</label>
+                                <textarea id="generatedContent" rows="12"
+                                    placeholder="Your complete article will appear here..."></textarea>
+                            </div>
+
+
+                            <div class="seo-analyzer-panel">
+
+                                <div class="writer-editor-heading">
+                                    <h3>✦ SEO Analyzer</h3>
+                                    <span class="preview-tag">CONTENT ANALYSIS</span>
+                                </div>
+
+                                <p>Analyze your article's SEO quality before saving.</p>
+
+                                <button type="button" id="analyzeSeoBtn">
+                                    ✦ Analyze SEO
+                                </button>
+
+                                <div id="seoAnalysisResult" style="display:none;">
+
+                                    <h3>SEO Score: <span id="seoScore">0</span>/100</h3>
+
+                                    <div class="seo-progress-track">
+                                        <div id="seoProgressBar" class="seo-progress-fill"></div>
+                                    </div>
+
+                                    <div class="writer-field">
+                                        <label>SEO Checks</label>
+                                        <div id="seoChecks"></div>
+
+                                        <div class="seo-advanced-checks">
+
+                                            <h3>Advanced SEO Checks</h3>
+
+                                            <div id="advancedSeoChecks"></div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="writer-field">
+                                        <label>Improvement Suggestions</label>
+                                        <div id="seoSuggestions"></div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <button type="button" id="saveArticleDraftBtn">
+                                Save Article as Draft
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                THE DAILY HUB AI · INTELLIGENCE SYSTEM
+                <span>Version 1.0 · Preview</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module" src="ai-manager.js"></script>
+</body>
+
+</html>
