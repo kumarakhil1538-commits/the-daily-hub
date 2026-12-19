@@ -1,3 +1,4 @@
+
 import { db } from "./admin/firebase-config.js";
 
 import {
@@ -7,15 +8,17 @@ import {
     where
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-// the daily hub - javascript
+// THE DAILY HUB - JAVASCRIPT
 
 // GLOBAL VARIABLES
 
 let allArticles = [];
 let selectedCategory = "all";
+let currentArticles = [];
+let showAllArticles = false;
 
 
-// footer year
+// FOOTER YEAR
 
 const copyright = document.querySelector(".copyright");
 
@@ -25,8 +28,7 @@ if (copyright) {
 }
 
 
-// load articles
-
+// LOAD ARTICLES
 
 async function loadArticles() {
 
@@ -54,7 +56,9 @@ async function loadArticles() {
         );
 
         updateFeaturedArticle();
+
         displayArticles(allArticles);
+
         updatePopularPosts();
         updateRecentPosts();
 
@@ -69,10 +73,7 @@ async function loadArticles() {
 }
 
 
-
-// feature article 
-
-
+// FEATURED ARTICLE
 
 function updateFeaturedArticle() {
 
@@ -111,24 +112,53 @@ function updateFeaturedArticle() {
 }
 
 
-// ===== DISPLAY ARTICLES =====
+// DISPLAY ARTICLES - ONLY 5 INITIALLY
 
-function displayArticles(articles) {
+function displayArticles(articles, expandAll = false) {
 
     const articleGrid = document.querySelector(".article-grid");
 
     if (!articleGrid) return;
 
-    articleGrid.innerHTML = "";
+    // Remove old button
+    const oldButton = document.getElementById("showAllArticlesBtn");
 
-    // Featured article ko latest list mein repeat nahi karna
+    if (oldButton) {
+        oldButton.remove();
+    }
+
+    // Do not repeat featured article
     const featured = allArticles[0];
 
-    const filteredArticles = articles.filter(article =>
+    currentArticles = articles.filter(article =>
         !featured || article.id !== featured.id
     );
 
-    if (filteredArticles.length === 0) {
+    showAllArticles = expandAll;
+
+    renderArticleGrid();
+
+}
+
+
+// RENDER ARTICLE GRID
+
+function renderArticleGrid() {
+
+    const articleGrid = document.querySelector(".article-grid");
+
+    if (!articleGrid) return;
+
+    // Remove previously created Show All / Show Less button
+    const oldButton = document.getElementById("showAllArticlesBtn");
+
+    if (oldButton) {
+        oldButton.remove();
+    }
+
+    articleGrid.innerHTML = "";
+
+    if (currentArticles.length === 0) {
 
         articleGrid.textContent = "No articles found.";
 
@@ -136,21 +166,31 @@ function displayArticles(articles) {
 
     }
 
-    filteredArticles.forEach(article => {
+    // Show 5 articles or all articles
+    const articlesToShow = showAllArticles
+        ? currentArticles
+        : currentArticles.slice(0, 5);
+
+
+    articlesToShow.forEach(article => {
 
         const card = document.createElement("article");
-        card.className = "article-card";
 
+        card.className = "article-card";
         card.style.cursor = "pointer";
 
         card.addEventListener("click", function (event) {
+
             if (event.target.closest("a")) return;
 
             window.location.href =
                 `article.html?id=${encodeURIComponent(article.id)}`;
+
         });
 
+
         // Article Image
+
         const image = document.createElement("img");
 
         image.className = "article-image";
@@ -164,24 +204,28 @@ function displayArticles(articles) {
 
 
         // Article Information
+
         const info = document.createElement("div");
 
         info.className = "article-info";
 
 
         // Category
+
         const category = document.createElement("span");
 
         category.textContent = article.category || "General";
 
 
         // Title
+
         const title = document.createElement("h3");
 
         title.textContent = article.title || "Untitled Article";
 
 
         // Description
+
         const description = document.createElement("p");
 
         description.textContent =
@@ -189,6 +233,7 @@ function displayArticles(articles) {
 
 
         // Read More Link
+
         info.append(category, title, description);
 
         const link = document.createElement("a");
@@ -204,15 +249,75 @@ function displayArticles(articles) {
 
     });
 
+
+    // SHOW ALL / SHOW LESS BUTTON
+
+    if (currentArticles.length > 5) {
+
+        const button = document.createElement("button");
+
+        button.id = "showAllArticlesBtn";
+        button.type = "button";
+
+        button.textContent = showAllArticles
+            ? "Show Less ↑"
+            : "Show All Articles →";
+
+        // Button styling
+
+        button.style.display = "block";
+        button.style.margin = "30px auto";
+        button.style.padding = "13px 30px";
+        button.style.background = "#c69b45";
+        button.style.color = "#ffffff";
+        button.style.border = "none";
+        button.style.borderRadius = "6px";
+        button.style.fontSize = "15px";
+        button.style.fontWeight = "600";
+        button.style.cursor = "pointer";
+        button.style.transition = "0.3s ease";
+
+        button.addEventListener("mouseenter", function () {
+            this.style.background = "#a77d2e";
+        });
+
+        button.addEventListener("mouseleave", function () {
+            this.style.background = "#c69b45";
+        });
+
+        button.addEventListener("click", function () {
+
+            showAllArticles = !showAllArticles;
+
+            renderArticleGrid();
+
+            if (!showAllArticles) {
+
+                const latest = document.getElementById("latest");
+
+                if (latest) {
+                    latest.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+
+            }
+
+        });
+
+        articleGrid.insertAdjacentElement("afterend", button);
+
+    }
+
 }
 
 
-// ===== SEARCH ARTICLES =====
+// SEARCH ARTICLES
 
 function searchArticles() {
 
     const mainSearch = document.getElementById("searchInput");
-    const sidebarSearch = document.querySelector(".sidebar-search input");
 
     const searchValue = (
         mainSearch ? mainSearch.value : ""
@@ -244,7 +349,7 @@ function searchArticles() {
 }
 
 
-// ===== CONNECT BOTH SEARCH BOXES =====
+// CONNECT BOTH SEARCH BOXES
 
 const mainSearch = document.getElementById("searchInput");
 
@@ -281,13 +386,12 @@ if (sidebarSearch) {
 }
 
 
-// ===== CATEGORY FILTERING =====
+// CATEGORY FILTERING
 
 function filterByCategory(category) {
 
     selectedCategory = category.toLowerCase();
 
-    // Clear search boxes
     if (mainSearch) {
         mainSearch.value = "";
     }
@@ -298,7 +402,6 @@ function filterByCategory(category) {
 
     searchArticles();
 
-    // Scroll to latest articles
     const latest = document.getElementById("latest");
 
     if (latest) {
@@ -310,7 +413,7 @@ function filterByCategory(category) {
 }
 
 
-// ===== NAVIGATION CATEGORY LINKS =====
+// NAVIGATION CATEGORY LINKS
 
 const navbarLinks = document.querySelectorAll(".navbar a");
 
@@ -321,6 +424,8 @@ navbarLinks.forEach(link => {
         const text = this.textContent.trim().toLowerCase();
 
         if (text === "home") {
+
+            event.preventDefault();
 
             selectedCategory = "all";
 
@@ -339,22 +444,28 @@ navbarLinks.forEach(link => {
 
         }
 
+
         if (text === "more articles") {
+
+            event.preventDefault();
 
             selectedCategory = "all";
 
             if (mainSearch) mainSearch.value = "";
             if (sidebarSearch) sidebarSearch.value = "";
 
-            displayArticles(allArticles);
+            displayArticles(allArticles, true);
 
             return;
 
         }
 
+
         event.preventDefault();
 
-        filterByCategory(text === "ai & tools" ? "AI & Tools" : text);
+        filterByCategory(
+            text === "ai & tools" ? "AI & Tools" : text
+        );
 
         document.querySelectorAll(".navbar a").forEach(item =>
             item.classList.remove("active")
@@ -367,7 +478,7 @@ navbarLinks.forEach(link => {
 });
 
 
-// ===== SIDEBAR CATEGORY LINKS =====
+// SIDEBAR CATEGORY LINKS
 
 const categoryLinks = document.querySelectorAll(".category-list a");
 
@@ -388,8 +499,7 @@ categoryLinks.forEach(link => {
 });
 
 
-// ===== POPULAR POSTS =====
-
+// POPULAR POSTS
 
 function updatePopularPosts() {
 
@@ -417,6 +527,7 @@ function updatePopularPosts() {
     );
 
     // Display latest 3 published articles
+
     allArticles.slice(0, 3).forEach(article => {
 
         const post = document.createElement("div");
@@ -450,9 +561,11 @@ function updatePopularPosts() {
         post.append(image, info);
 
         post.addEventListener("click", function (event) {
+
             if (event.target.closest("a")) return;
 
             window.location.href = link.href;
+
         });
 
         popularWidget.appendChild(post);
@@ -462,9 +575,7 @@ function updatePopularPosts() {
 }
 
 
-
-// ===== RECENT POSTS =====
-
+// RECENT POSTS
 
 function updateRecentPosts() {
 
@@ -494,6 +605,7 @@ function updateRecentPosts() {
     list.innerHTML = "";
 
     // Display latest 5 published articles
+
     allArticles.slice(0, 5).forEach(article => {
 
         const item = document.createElement("li");
@@ -512,8 +624,7 @@ function updateRecentPosts() {
 }
 
 
-
-// ===== START WEBSITE =====
+// START WEBSITE
 
 loadArticles();
 
