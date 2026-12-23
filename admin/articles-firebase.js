@@ -9,217 +9,346 @@ import {
     doc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+
+// ======================================
+// LOAD FIREBASE ARTICLES
+// ======================================
+
 async function loadFirebaseArticles() {
+
+    const totalArticlesElement = document.getElementById("totalArticles");
+    const publishedArticlesElement = document.getElementById("publishedArticles");
+    const draftArticlesElement = document.getElementById("draftArticles");
+    const totalCategoriesElement = document.getElementById("totalCategories");
+
+    const dashboardTable = document.getElementById("articlesTable");
+    const allTable = document.getElementById("allArticlesTable");
+
     try {
-        const snapshot = await getDocs(collection(db, "articles"));
 
-        const articles = snapshot.docs.map(item => ({
-            id: item.id,
-            ...item.data()
-        }));
+        const querySnapshot = await getDocs(collection(db, "articles"));
 
-        articles.sort((a, b) =>
-            (b.createdAt || b.date || "").localeCompare(
-                a.createdAt || a.date || ""
-            )
+        let articles = [];
+
+        querySnapshot.forEach((item) => {
+            articles.push({
+                id: item.id,
+                ...item.data()
+            });
+        });
+
+        // Sort articles by date
+        articles.sort((a, b) => {
+            const dateA = new Date(a.createdAt || a.date || 0);
+            const dateB = new Date(b.createdAt || b.date || 0);
+
+            return dateB - dateA;
+        });
+
+
+        // ======================================
+        // DASHBOARD STATISTICS
+        // ======================================
+
+        const totalArticles = articles.length;
+
+        const publishedArticles = articles.filter(
+            article => article.status === "published"
+        ).length;
+
+        const draftArticles = articles.filter(
+            article => article.status !== "published"
+        ).length;
+
+        const categories = new Set(
+            articles.map(article => article.category).filter(Boolean)
         );
 
-        // Dashboard statistics
-        const total = document.getElementById("totalArticles");
-        const publishedCount = document.getElementById("publishedArticles");
-        const draftCount = document.getElementById("draftArticles");
-        const categoryCount = document.getElementById("totalCategories");
-
-        if (total) total.textContent = articles.length;
-
-        if (publishedCount) {
-            publishedCount.textContent =
-                articles.filter(a => a.status === "published").length;
+        if (totalArticlesElement) {
+            totalArticlesElement.textContent = totalArticles;
         }
 
-        if (draftCount) {
-            draftCount.textContent =
-                articles.filter(a => a.status !== "published").length;
+        if (publishedArticlesElement) {
+            publishedArticlesElement.textContent = publishedArticles;
         }
 
-        if (categoryCount) {
-            categoryCount.textContent =
-                new Set(articles.map(a => a.category)).size;
+        if (draftArticlesElement) {
+            draftArticlesElement.textContent = draftArticles;
         }
 
-        // Dashboard latest articles
-        const dashboardTable = document.getElementById("articlesTable");
+        if (totalCategoriesElement) {
+            totalCategoriesElement.textContent = categories.size;
+        }
+
+
+        // ======================================
+        // EMPTY TABLE HELPER
+        // ======================================
+
+        function showEmptyRow(table, colspan) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = colspan;
+            cell.textContent = "No articles saved yet.";
+
+            row.appendChild(cell);
+            table.appendChild(row);
+        }
+
+
+        // ======================================
+        // DASHBOARD LATEST ARTICLES
+        // ======================================
 
         if (dashboardTable) {
+
             dashboardTable.innerHTML = "";
 
             if (articles.length === 0) {
-                dashboardTable.innerHTML =
-                    '<tr><td colspan="5">No articles saved yet.</td></tr>';
+
+                showEmptyRow(dashboardTable, 5);
+
+            } else {
+
+                articles.slice(0, 5).forEach((article) => {
+
+                    const row = document.createElement("tr");
+
+                    const title = document.createElement("td");
+                    title.textContent = article.title || "Untitled";
+
+                    const category = document.createElement("td");
+                    category.textContent = article.category || "Uncategorized";
+
+                    const date = document.createElement("td");
+                    date.textContent = article.date || "N/A";
+
+                    const status = document.createElement("td");
+                    status.textContent = article.status || "draft";
+
+                    const action = document.createElement("td");
+                    action.textContent = "—";
+
+                    row.appendChild(title);
+                    row.appendChild(category);
+                    row.appendChild(date);
+                    row.appendChild(status);
+                    row.appendChild(action);
+
+                    dashboardTable.appendChild(row);
+
+                });
             }
-
-            articles.slice(0, 5).forEach(article => {
-                const row = document.createElement("tr");
-
-                const title = document.createElement("td");
-                title.textContent = article.title || "";
-
-                const category = document.createElement("td");
-                category.textContent = article.category || "";
-
-                const date = document.createElement("td");
-                date.textContent = article.date || "";
-
-                const status = document.createElement("td");
-                status.textContent = article.status || "draft";
-
-                const action = document.createElement("td");
-                action.textContent = "See All Articles";
-
-                row.append(title, category, date, status, action);
-                dashboardTable.appendChild(row);
-            });
         }
 
-        // All Articles page
-        const allTable = document.getElementById("allArticlesTable");
+
+        // ======================================
+        // ALL ARTICLES TABLE
+        // ======================================
 
         if (allTable) {
+
             allTable.innerHTML = "";
 
             if (articles.length === 0) {
-                allTable.innerHTML =
-                    '<tr><td colspan="6">No articles saved yet.</td></tr>';
-            }
 
-            articles.forEach(article => {
-                const row = document.createElement("tr");
+                showEmptyRow(allTable, 6);
 
-                const title = document.createElement("td");
-                title.textContent = article.title || "";
+            } else {
 
-                const category = document.createElement("td");
-                category.textContent = article.category || "";
+                articles.forEach((article) => {
 
-                const date = document.createElement("td");
-                date.textContent = article.date || "";
+                    const row = document.createElement("tr");
 
-                const status = document.createElement("td");
-                status.textContent = article.status || "draft";
 
-                // Article Views
-                const views = document.createElement("td");
-                views.textContent = `${Math.max(0, Number(article.views) || 0)} Views`;
+                    // Article Title
+                    const title = document.createElement("td");
+                    title.textContent = article.title || "Untitled";
 
-                const action = document.createElement("td");
 
-                // Publish Button - Draft Articles Only
-                if (article.status !== "published") {
-                    const publishButton = document.createElement("button");
+                    // Category
+                    const category = document.createElement("td");
+                    category.textContent = article.category || "Uncategorized";
 
-                    publishButton.textContent = "Publish";
-                    publishButton.className = "edit-btn";
-                    publishButton.style.marginRight = "8px";
-                    publishButton.style.background = "#16834a";
-                    publishButton.style.color = "#ffffff";
-                    publishButton.style.border = "1px solid #16834a";
 
-                    publishButton.addEventListener("click", async () => {
-                        const confirmed = confirm(
-                            "Are you sure you want to publish this article?"
-                        );
+                    // Date
+                    const date = document.createElement("td");
+                    date.textContent = article.date || "N/A";
 
-                        if (!confirmed) return;
 
-                        publishButton.disabled = true;
-                        publishButton.textContent = "Publishing...";
+                    // Status
+                    const status = document.createElement("td");
+                    status.textContent = article.status || "draft";
 
-                        try {
-                            await updateDoc(
-                                doc(db, "articles", article.id),
-                                {
-                                    status: "published"
-                                }
+
+                    // Views
+                    const views = document.createElement("td");
+
+                    const totalViews = Math.max(
+                        0,
+                        Number(article.views) || 0
+                    );
+
+                    views.textContent = totalViews + " Views";
+                    views.className = "views-cell";
+                    views.style.whiteSpace = "nowrap";
+                    views.style.textAlign = "center";
+
+
+                    // Action
+                    const action = document.createElement("td");
+
+
+                    // ======================================
+                    // PUBLISH BUTTON
+                    // ======================================
+
+                    if (article.status !== "published") {
+
+                        const publishButton = document.createElement("button");
+
+                        publishButton.textContent = "Publish";
+
+                        publishButton.style.backgroundColor = "#16834a";
+                        publishButton.style.color = "#ffffff";
+                        publishButton.style.border = "none";
+                        publishButton.style.padding = "7px 12px";
+                        publishButton.style.borderRadius = "5px";
+                        publishButton.style.cursor = "pointer";
+                        publishButton.style.marginRight = "5px";
+
+                        publishButton.addEventListener("click", async () => {
+
+                            const confirmPublish = confirm(
+                                "Are you sure you want to publish this article?"
                             );
 
-                            alert("Article published successfully!");
+                            if (!confirmPublish) return;
+
+                            try {
+
+                                await updateDoc(
+                                    doc(db, "articles", article.id),
+                                    {
+                                        status: "published"
+                                    }
+                                );
+
+                                alert("Article published successfully!");
+
+                                await loadFirebaseArticles();
+
+                            } catch (error) {
+
+                                console.error("Publish error:", error);
+
+                                alert("Unable to publish article.");
+
+                            }
+
+                        });
+
+                        action.appendChild(publishButton);
+                    }
+
+
+                    // ======================================
+                    // EDIT BUTTON
+                    // ======================================
+
+                    const editButton = document.createElement("button");
+
+                    editButton.textContent = "Edit";
+
+                    editButton.style.padding = "7px 12px";
+                    editButton.style.marginRight = "5px";
+                    editButton.style.cursor = "pointer";
+
+                    editButton.addEventListener("click", () => {
+
+                        window.location.href =
+                            "edit-article.html?id=" + encodeURIComponent(article.id);
+
+                    });
+
+                    action.appendChild(editButton);
+
+
+                    // ======================================
+                    // DELETE BUTTON
+                    // ======================================
+
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.style.backgroundColor = "#dc3545";
+                    deleteButton.style.color = "#ffffff";
+                    deleteButton.style.border = "none";
+                    deleteButton.style.padding = "7px 12px";
+                    deleteButton.style.borderRadius = "5px";
+                    deleteButton.style.cursor = "pointer";
+
+                    deleteButton.addEventListener("click", async () => {
+
+                        const confirmDelete = confirm(
+                            "Are you sure you want to delete this article?"
+                        );
+
+                        if (!confirmDelete) return;
+
+                        try {
+
+                            await deleteDoc(
+                                doc(db, "articles", article.id)
+                            );
+
+                            alert("Article deleted successfully!");
 
                             await loadFirebaseArticles();
 
                         } catch (error) {
-                            console.error("Publish error:", error);
 
-                            alert(
-                                "Could not publish article: " + error.message
-                            );
+                            console.error("Delete error:", error);
 
-                            publishButton.disabled = false;
-                            publishButton.textContent = "Publish";
+                            alert("Unable to delete article.");
+
                         }
+
                     });
 
-                    action.appendChild(publishButton);
-                }
+                    action.appendChild(deleteButton);
 
-                // Edit Button
-                const editButton = document.createElement("button");
 
-                editButton.textContent = "Edit";
-                editButton.className = "edit-btn";
-                editButton.style.marginRight = "8px";
+                    // Add all cells to row
+                    row.appendChild(title);
+                    row.appendChild(category);
+                    row.appendChild(date);
+                    row.appendChild(status);
+                    row.appendChild(views);
+                    row.appendChild(action);
 
-                editButton.addEventListener("click", () => {
-                    window.location.href =
-                        `edit-article.html?id=${encodeURIComponent(article.id)}`;
+                    allTable.appendChild(row);
+
                 });
-
-                action.appendChild(editButton);
-
-                // Delete Button
-                const deleteButton = document.createElement("button");
-
-                deleteButton.textContent = "Delete";
-                deleteButton.className = "edit-btn";
-
-                deleteButton.addEventListener("click", async () => {
-                    if (!confirm(
-                        "Are you sure you want to delete this article?"
-                    )) {
-                        return;
-                    }
-
-                    deleteButton.disabled = true;
-
-                    try {
-                        await deleteDoc(doc(db, "articles", article.id));
-
-                        alert("Article deleted successfully!");
-
-                        await loadFirebaseArticles();
-
-                    } catch (error) {
-                        console.error(error);
-
-                        alert(
-                            "Could not delete article: " + error.message
-                        );
-
-                        deleteButton.disabled = false;
-                    }
-                });
-
-                action.appendChild(deleteButton);
-
-                row.append(title, category, date, status, views, action);
-                allTable.appendChild(row);
-            });
+            }
         }
 
     } catch (error) {
-        console.error("Firebase articles loading error:", error);
 
-        alert("Articles could not be loaded: " + error.message);
+        console.error("Firebase Articles Error:", error);
+
+        alert("Unable to load articles from Firebase.");
+
     }
+
 }
+
+
+// ======================================
+// LOAD ARTICLES WHEN PAGE OPENS
+// ======================================
 
 loadFirebaseArticles();
