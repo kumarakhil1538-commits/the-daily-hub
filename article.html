@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,10 +16,8 @@
         }
 
         gtag('js', new Date());
-
         gtag('config', 'G-BH4HWCK1HF');
     </script>
-
 
     <title>Article - The Daily Hub</title>
 
@@ -27,18 +26,18 @@
 
     <meta name="robots" content="index, follow">
 
-    <link rel="canonical" href="https://kumarakhil1538-commits.github.io/the-daily-hub/article.html">
+    <link rel="canonical"
+        href="https://dailyhub.akhilweb.online/article.html">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="The Daily Hub">
     <meta property="og:title" content="Article - The Daily Hub">
-    <meta property="og:description" content="Explore, learn and discover something new every day with The Daily Hub.">
-    <meta property="og:url" content="https://kumarakhil1538-commits.github.io/the-daily-hub/article.html">
-
+    <meta property="og:description"
+        content="Explore, learn and discover something new every day with The Daily Hub.">
+    <meta property="og:url"
+        content="https://dailyhub.akhilweb.online/article.html">
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
 
     <style>
@@ -188,7 +187,9 @@
                         'params': {}
                     };
                 </script>
-                <script data-cfasync="false" src="https://bauval.org/22/be1aab575105274d786b6af0fb72c185"></script>
+
+                <script data-cfasync="false"
+                    src="https://bauval.org/22/be1aab575105274d786b6af0fb72c185"></script>
             </div>
 
             <!-- Mobile Banner: 320x50 -->
@@ -202,11 +203,12 @@
                         'params': {}
                     };
                 </script>
-                <script data-cfasync="false" src="https://bauval.org/22/fe75f08e36f098cc3e5093281b90d43b"></script>
+
+                <script data-cfasync="false"
+                    src="https://bauval.org/22/fe75f08e36f098cc3e5093281b90d43b"></script>
             </div>
 
         </div>
-
 
     </main>
 
@@ -222,10 +224,14 @@
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 
-        const articleDetails = document.getElementById("articleDetails");
+        const articleDetails =
+            document.getElementById("articleDetails");
 
 
-        // Update SEO meta tags dynamically
+        // ----------------------------------
+        // SEO META TAG FUNCTION
+        // ----------------------------------
+
         function updateMetaTag(attribute, key, content) {
 
             let tag = document.querySelector(
@@ -233,16 +239,24 @@
             );
 
             if (!tag) {
+
                 tag = document.createElement("meta");
+
                 tag.setAttribute(attribute, key);
+
                 document.head.appendChild(tag);
+
             }
 
             tag.setAttribute("content", content);
+
         }
 
 
-        // Update canonical URL
+        // ----------------------------------
+        // CANONICAL URL
+        // ----------------------------------
+
         function updateCanonical(url) {
 
             let canonical = document.querySelector(
@@ -250,16 +264,24 @@
             );
 
             if (!canonical) {
+
                 canonical = document.createElement("link");
+
                 canonical.rel = "canonical";
+
                 document.head.appendChild(canonical);
+
             }
 
             canonical.href = url;
+
         }
 
 
-        // Set SEO information for each article
+        // ----------------------------------
+        // DYNAMIC ARTICLE SEO
+        // ----------------------------------
+
         function updateArticleSEO(article, articleId) {
 
             const title =
@@ -268,7 +290,10 @@
             const description = (
                 article.description ||
                 "Read informative articles on The Daily Hub."
-            ).replace(/\s+/g, " ").trim().slice(0, 160);
+            )
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, 160);
 
             const canonicalURL =
                 "https://dailyhub.akhilweb.online/article.html?id=" +
@@ -277,59 +302,92 @@
             document.title = title;
 
             updateMetaTag("name", "description", description);
+
             updateMetaTag("name", "robots", "index, follow");
 
             updateMetaTag("property", "og:type", "article");
+
             updateMetaTag("property", "og:site_name", "The Daily Hub");
+
             updateMetaTag("property", "og:title", title);
+
             updateMetaTag("property", "og:description", description);
+
             updateMetaTag("property", "og:url", canonicalURL);
 
-            updateMetaTag("name", "twitter:card", "summary_large_image");
+            updateMetaTag(
+                "name",
+                "twitter:card",
+                "summary_large_image"
+            );
+
             updateMetaTag("name", "twitter:title", title);
-            updateMetaTag("name", "twitter:description", description);
+
+            updateMetaTag(
+                "name",
+                "twitter:description",
+                description
+            );
 
             updateCanonical(canonicalURL);
 
             if (article.image) {
 
-                const siteURL = "https://kumarakhil1538-commits.github.io/the-daily-hub/";
+                const siteURL =
+                    "https://dailyhub.akhilweb.online/";
 
                 const imageURL = new URL(
                     article.image,
                     siteURL
                 ).href;
 
-                updateMetaTag("property", "og:image", imageURL);
-                updateMetaTag("name", "twitter:image", imageURL);
+                updateMetaTag(
+                    "property",
+                    "og:image",
+                    imageURL
+                );
+
+                updateMetaTag(
+                    "name",
+                    "twitter:image",
+                    imageURL
+                );
 
             }
 
         }
 
 
+        // ----------------------------------
+        // ESCAPE HTML
+        // ----------------------------------
 
-        // Escape plain text safely
         function escapeHtml(text) {
 
-            return String(text).replace(/[&<>"']/g, function (char) {
+            return String(text).replace(
+                /[&<>"']/g,
+                function (char) {
 
-                const entities = {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;"
-                };
+                    const entities = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    };
 
-                return entities[char];
+                    return entities[char];
 
-            });
+                }
+            );
 
         }
 
 
-        // Format Markdown inline text
+        // ----------------------------------
+        // INLINE MARKDOWN
+        // ----------------------------------
+
         function formatInline(text) {
 
             return escapeHtml(text)
@@ -339,63 +397,75 @@
         }
 
 
-        // Format article content
+        // ----------------------------------
+        // ARTICLE CONTENT FORMATTING
+        // ----------------------------------
+
         function formatArticleContent(content) {
 
             if (!content) return "";
 
             const trimmedContent = content.trim();
 
-            // Detect existing HTML content
-            const hasHTML = /<\/?(h[1-6]|p|strong|b|em|i|u|ul|ol|li|br|blockquote)\b/i.test(trimmedContent);
+            const hasHTML =
+                /<\/?(h[1-6]|p|strong|b|em|i|u|ul|ol|li|br|blockquote)\b/i
+                    .test(trimmedContent);
 
             if (hasHTML) {
 
-                const template = document.createElement("template");
+                const template =
+                    document.createElement("template");
 
                 template.innerHTML = trimmedContent;
 
-                // Remove unsafe elements
                 template.content.querySelectorAll(
                     "script, style, iframe, object, embed, form"
                 ).forEach(element => element.remove());
 
-                // Remove unsafe attributes
-                template.content.querySelectorAll("*").forEach(element => {
+                template.content.querySelectorAll("*").forEach(
+                    element => {
 
-                    [...element.attributes].forEach(attribute => {
+                        [...element.attributes].forEach(attribute => {
 
-                        const name = attribute.name.toLowerCase();
-                        const value = attribute.value.trim();
+                            const name =
+                                attribute.name.toLowerCase();
 
-                        if (
-                            name.startsWith("on") ||
-                            (
-                                ["href", "src", "xlink:href"].includes(name) &&
-                                /^\s*(javascript|data):/i.test(value)
-                            )
-                        ) {
+                            const value =
+                                attribute.value.trim();
 
-                            element.removeAttribute(attribute.name);
+                            if (
+                                name.startsWith("on") ||
+                                (
+                                    ["href", "src", "xlink:href"]
+                                        .includes(name) &&
+                                    /^\s*(javascript|data):/i.test(value)
+                                )
+                            ) {
 
-                        }
+                                element.removeAttribute(
+                                    attribute.name
+                                );
 
-                    });
+                            }
 
-                });
+                        });
+
+                    }
+                );
 
                 return template.innerHTML;
 
             }
 
 
-            // Markdown formatting
             const lines = trimmedContent
                 .replace(/\r\n?/g, "\n")
                 .split("\n");
 
             let html = "";
+
             let paragraph = [];
+
             let inList = false;
 
 
@@ -419,6 +489,7 @@
                 if (inList) {
 
                     html += "</ul>";
+
                     inList = false;
 
                 }
@@ -433,6 +504,7 @@
                 if (!trimmed) {
 
                     closeParagraph();
+
                     closeList();
 
                     continue;
@@ -441,11 +513,13 @@
 
 
                 // Headings
-                const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+                const heading =
+                    trimmed.match(/^(#{1,3})\s+(.+)$/);
 
                 if (heading) {
 
                     closeParagraph();
+
                     closeList();
 
                     const level = heading[1].length;
@@ -458,7 +532,8 @@
 
 
                 // Bullet lists
-                const listItem = trimmed.match(/^-\s+(.+)$/);
+                const listItem =
+                    trimmed.match(/^-\s+(.+)$/);
 
                 if (listItem) {
 
@@ -467,11 +542,13 @@
                     if (!inList) {
 
                         html += "<ul>";
+
                         inList = true;
 
                     }
 
-                    html += `<li>${formatInline(listItem[1])}</li>`;
+                    html +=
+                        `<li>${formatInline(listItem[1])}</li>`;
 
                     continue;
 
@@ -486,6 +563,7 @@
 
 
             closeParagraph();
+
             closeList();
 
             return html;
@@ -493,11 +571,47 @@
         }
 
 
+        // ----------------------------------
+        // ARTICLE VIEW COUNTER
+        // ----------------------------------
 
-        // Load article from Firebase
+        async function countArticleView(articleId) {
+
+            try {
+
+                const articleRef =
+                    doc(db, "articles", articleId);
+
+                await updateDoc(articleRef, {
+
+                    views: increment(1)
+
+                });
+
+                console.log(
+                    "Article view counted successfully."
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "View counter error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // ----------------------------------
+        // LOAD ARTICLE FROM FIREBASE
+        // ----------------------------------
+
         async function loadArticle() {
 
-            const params = new URLSearchParams(window.location.search);
+            const params =
+                new URLSearchParams(window.location.search);
 
             const articleId = params.get("id");
 
@@ -514,9 +628,11 @@
 
             try {
 
-                const articleRef = doc(db, "articles", articleId);
+                const articleRef =
+                    doc(db, "articles", articleId);
 
-                const articleSnap = await getDoc(articleRef);
+                const articleSnap =
+                    await getDoc(articleRef);
 
 
                 if (!articleSnap.exists()) {
@@ -543,8 +659,11 @@
                 }
 
 
-                // Update dynamic SEO information
+                // Update article SEO
                 updateArticleSEO(article, articleId);
+
+
+                // Count one view for this page load
                 await countArticleView(articleId);
 
 
@@ -552,7 +671,8 @@
                 articleDetails.innerHTML = `
 
                     <span class="article-meta">
-                        ${escapeHtml(article.category || "General")} |
+                        ${escapeHtml(article.category || "General")}
+                        |
                         ${escapeHtml(article.date || "")}
                     </span>
 
@@ -560,46 +680,61 @@
 
                     <p class="article-meta"></p>
 
-                    ${article.image ? `<img id="articleImage" alt="">` : ""}
+                    ${article.image
+                        ? `<img id="articleImage" alt="">`
+                        : ""
+                    }
 
                     <div class="article-content"></div>
 
                 `;
 
 
-                // Set article title
+                // Article title
                 articleDetails.querySelector("h1").textContent =
                     article.title || "";
 
 
-                // Set description
-                articleDetails.querySelector("p.article-meta").textContent =
-                    article.description || "";
+                // Article description
+                articleDetails.querySelector(
+                    "p.article-meta"
+                ).textContent = article.description || "";
 
 
-                // Set image safely
+                // Article image
                 if (article.image) {
 
-                    const image = articleDetails.querySelector("#articleImage");
+                    const image =
+                        articleDetails.querySelector("#articleImage");
 
                     image.src = article.image;
-                    image.alt = article.title || "Article image";
+
+                    image.alt =
+                        article.title || "Article image";
 
                     image.onerror = function () {
+
                         this.style.display = "none";
+
                     };
 
                 }
 
 
-                // Display formatted content
-                articleDetails.querySelector(".article-content").innerHTML =
-                    formatArticleContent(article.content || "");
+                // Article content
+                articleDetails.querySelector(
+                    ".article-content"
+                ).innerHTML = formatArticleContent(
+                    article.content || ""
+                );
 
 
             } catch (error) {
 
-                console.error("Article loading error:", error);
+                console.error(
+                    "Article loading error:",
+                    error
+                );
 
                 articleDetails.textContent =
                     "Article could not be loaded. Please try again.";
@@ -608,24 +743,11 @@
 
         }
 
-        // Count article views
-        async function countArticleView(articleId) {
-            try {
-                const articleRef = doc(db, "articles", articleId);
 
-                await updateDoc(articleRef, {
-                    views: increment(1)
-                });
+        // ----------------------------------
+        // START
+        // ----------------------------------
 
-                console.log("Article view counted successfully.");
-
-            } catch (error) {
-                console.error("View counter error:", error);
-            }
-        }
-
-
-        // Start loading
         loadArticle();
 
     </script>
@@ -633,3 +755,4 @@
 </body>
 
 </html>
+```

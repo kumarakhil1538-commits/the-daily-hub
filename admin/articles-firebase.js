@@ -89,7 +89,7 @@ async function loadFirebaseArticles() {
 
             if (articles.length === 0) {
                 allTable.innerHTML =
-                    '<tr><td colspan="5">No articles saved yet.</td></tr>';
+                    '<tr><td colspan="6">No articles saved yet.</td></tr>';
             }
 
             articles.forEach(article => {
@@ -106,6 +106,10 @@ async function loadFirebaseArticles() {
 
                 const status = document.createElement("td");
                 status.textContent = article.status || "draft";
+
+                // Article Views
+                const views = document.createElement("td");
+                views.textContent = `${Math.max(0, Number(article.views) || 0)} Views`;
 
                 const action = document.createElement("td");
 
@@ -206,7 +210,7 @@ async function loadFirebaseArticles() {
 
                 action.appendChild(deleteButton);
 
-                row.append(title, category, date, status, action);
+                row.append(title, category, date, status, views, action);
                 allTable.appendChild(row);
             });
         }

@@ -734,6 +734,7 @@ function speakResponse(message) {
 // 11. CHAT PROCESSING
 // =====================================
 
+
 async function processMessage(message) {
 
     if (!message.trim()) return;
@@ -746,6 +747,7 @@ async function processMessage(message) {
 
     try {
 
+        // पहले Firebase से वेबसाइट के वास्तविक आँकड़े जाँचें
         const websiteAnswer =
             await answerWebsiteQuestion(message);
 
@@ -760,11 +762,11 @@ async function processMessage(message) {
             speakResponse(websiteAnswer);
 
             return;
-
         }
 
+        // अन्य सवालों के लिए Local Qwen AI
         const response = await fetch(
-            "http://127.0.0.1:5001/the-daily-hub-6391f/us-central1/voiceTest",
+            "http://127.0.0.1:3001/chat",
             {
                 method: "POST",
 
@@ -773,15 +775,8 @@ async function processMessage(message) {
                 },
 
                 body: JSON.stringify({
-
-                    text: message,
-
-                    voice: voiceSelect
-                        ? voiceSelect.value
-                        : "female"
-
+                    message: message
                 })
-
             }
         );
 
@@ -790,15 +785,11 @@ async function processMessage(message) {
         if (!response.ok || !data.success) {
 
             throw new Error(
-                data.message || "Backend request failed."
+                data.error || "Local AI request failed."
             );
-
         }
 
-        const aiResponse =
-            "Backend connection successful! आपका संदेश Firebase तक पहुँच गया है। चुनी गई voice: " +
-            data.selectedVoice +
-            "। अभी यह local testing mode है।";
+        const aiResponse = data.reply;
 
         addChatMessage(
             "AI Manager",
@@ -814,7 +805,7 @@ async function processMessage(message) {
 
         addChatMessage(
             "AI Manager",
-            "Backend से connection नहीं हो पाया। कृपया Firebase Emulator चालू होने की जाँच करें।",
+            "Local AI से connection नहीं हो पाया। कृपया जाँचें कि Ollama और local-ai-server.js चालू हैं।",
             "ai"
         );
 
@@ -827,7 +818,6 @@ async function processMessage(message) {
     }
 
 }
-
 
 // =====================================
 // 12. SEND MESSAGE
