@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google Analytics 4 -->
+    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BH4HWCK1HF"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -21,99 +21,200 @@
     <title>Article - The Daily Hub</title>
 
     <meta name="description"
-        content="Read informative articles about technology, education, lifestyle, AI, and general knowledge on The Daily Hub.">
+        content="Read informative articles about technology, education, lifestyle and general knowledge on The Daily Hub.">
 
     <meta name="robots" content="index, follow">
 
-    <link rel="canonical"
-        href="https://dailyhub.akhilweb.online/article.html">
+    <link rel="canonical" href="https://dailyhub.akhilweb.online/article.html">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="The Daily Hub">
+
     <meta property="og:title" content="Article - The Daily Hub">
-    <meta property="og:description"
-        content="Explore, learn and discover something new every day with The Daily Hub.">
-    <meta property="og:url"
-        content="https://dailyhub.akhilweb.online/article.html">
+
+    <meta property="og:description" content="Explore, learn and discover something new every day with The Daily Hub.">
+
+    <meta property="og:url" content="https://dailyhub.akhilweb.online/article.html">
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="favicon.png">
 
     <style>
+        /* =================================
+           PREMIUM ARTICLE PAGE
+        ================================= */
+
         .article-page {
-            max-width: 850px;
-            margin: 40px auto;
+            max-width: 1150px;
+            margin: 45px auto;
             padding: 25px;
-            background: #fff;
-            border-radius: 12px;
         }
 
-        .article-page img {
+        /* Back Button */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            color: #b18a27;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #111;
+            transform: translateX(-4px);
+        }
+
+        /* Article Header */
+
+        .article-header {
+            background: #111111;
+            color: #ffffff;
+            padding: 55px 50px;
+            border-radius: 18px;
+            border-bottom: 5px solid #d4af37;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .article-category {
+            display: inline-block;
+            background: #d4af37;
+            color: #111111;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .article-title {
+            font-size: 42px;
+            line-height: 1.25;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .article-description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #d1d1d1;
+            max-width: 850px;
+            margin: 0 0 28px;
+        }
+
+        /* Article Information */
+
+        .article-information {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 25px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #eeeeee;
+            font-size: 14px;
+        }
+
+        .article-information span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .article-information strong {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        /* Featured Image */
+
+        .featured-image-container {
+            margin-bottom: 35px;
+        }
+
+        .featured-image {
+            display: block;
             width: 100%;
-            max-height: 450px;
+            max-height: 550px;
             object-fit: cover;
-            border-radius: 10px;
-            margin: 20px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
         }
 
-        .article-page h1 {
-            font-size: 32px;
-            line-height: 1.4;
-            margin: 15px 0;
-            color: #172033;
+        /* Article Layout */
+
+        .article-reading-area {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
         }
 
-        .article-meta {
-            color: #777;
-            margin-bottom: 20px;
-        }
+        /* Article Content */
 
         .article-content {
             font-size: 18px;
-            line-height: 1.9;
-            color: #333;
+            line-height: 1.95;
+            color: #343434;
             overflow-wrap: anywhere;
         }
 
         .article-content h1,
         .article-content h2,
         .article-content h3 {
-            color: #1e293b;
-            font-weight: 700;
+            color: #151515;
+            font-weight: 800;
             line-height: 1.4;
-            margin: 25px 0 12px;
+            margin: 35px 0 15px;
         }
 
         .article-content h1 {
-            font-size: 30px;
+            font-size: 32px;
         }
 
         .article-content h2 {
-            font-size: 25px;
+            font-size: 27px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
         }
 
         .article-content h3 {
-            font-size: 21px;
+            font-size: 22px;
         }
 
         .article-content p {
-            margin: 0 0 18px;
+            margin-bottom: 22px;
         }
 
         .article-content ul,
         .article-content ol {
-            padding-left: 25px;
-            margin-bottom: 20px;
+            padding-left: 28px;
+            margin-bottom: 25px;
         }
 
         .article-content li {
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            padding-left: 5px;
+        }
+
+        .article-content li::marker {
+            color: #c49b2e;
         }
 
         .article-content strong,
         .article-content b {
-            font-weight: 700;
-            color: #111827;
+            color: #111111;
+            font-weight: 800;
         }
 
         .article-content em,
@@ -121,95 +222,412 @@
             font-style: italic;
         }
 
-        .article-content u {
-            text-decoration: underline;
-        }
-
         .article-content a {
-            color: #2563eb;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        .back-link:hover {
+            color: #a47c17;
+            font-weight: 600;
             text-decoration: underline;
         }
 
-        @media (max-width: 600px) {
+        .article-content blockquote {
+            margin: 25px 0;
+            padding: 20px 25px;
+            background: #faf6e9;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            overflow-x: auto;
+        }
+
+        .article-content th,
+        .article-content td {
+            border: 1px solid #e5e5e5;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .article-content th {
+            background: #111111;
+            color: #ffffff;
+        }
+
+        /* Loading and Error */
+
+        .article-loading {
+            text-align: center;
+            padding: 70px 20px;
+            color: #777777;
+            font-size: 18px;
+        }
+
+        .article-error {
+            text-align: center;
+            padding: 50px 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            color: #555555;
+        }
+
+        /* SmartLink is intentionally not included
+           until its destination is verified. */
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
             .article-page {
-                margin: 15px;
-                padding: 18px;
+                margin: 20px auto;
+                padding: 15px;
             }
 
-            .article-page h1 {
-                font-size: 25px;
+            .article-header {
+                padding: 35px 25px;
+                border-radius: 13px;
+            }
+
+            .article-title {
+                font-size: 31px;
+            }
+
+            .article-description {
+                font-size: 15px;
+            }
+
+            .article-information {
+                gap: 12px 18px;
+                font-size: 13px;
+            }
+
+            .article-reading-area {
+                padding: 25px 20px;
             }
 
             .article-content {
                 font-size: 16px;
+                line-height: 1.85;
+            }
+
+            .article-content h1 {
+                font-size: 27px;
+            }
+
+            .article-content h2 {
+                font-size: 23px;
+            }
+
+            .article-content h3 {
+                font-size: 20px;
+            }
+
+            .featured-image {
+                max-height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .article-header {
+                padding: 28px 20px;
+            }
+
+            .article-title {
+                font-size: 26px;
+            }
+
+            .article-category {
+                font-size: 11px;
+            }
+
+            .article-reading-area {
+                padding: 20px 15px;
+            }
+
+        }
+
+
+        /* =================================
+   PREMIUM ARTICLE READING DESIGN
+================================= */
+
+        .article-reading-area {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 55px 65px;
+            background: #ffffff;
+            border: 1px solid #eee7d8;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(25, 25, 25, 0.07);
+        }
+
+        /* Article Paragraphs */
+
+        .article-content {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            line-height: 2;
+            color: #383838;
+            letter-spacing: 0.1px;
+        }
+
+        /* Article Headings */
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3 {
+            font-family: Arial, sans-serif;
+            color: #171717;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .article-content h1 {
+            font-size: 34px;
+            margin: 45px 0 20px;
+        }
+
+        .article-content h2 {
+            font-size: 29px;
+            margin: 48px 0 22px;
+            padding: 15px 20px;
+            background: #faf7ee;
+            border-left: 5px solid #d4af37;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .article-content h3 {
+            font-size: 22px;
+            margin: 32px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #e8d9ae;
+        }
+
+        .article-content p {
+            margin: 0 0 25px;
+        }
+
+        /* Lists */
+
+        .article-content ul,
+        .article-content ol {
+            margin: 20px 0 30px;
+            padding: 22px 25px 22px 48px;
+            background: #fafafa;
+            border-radius: 12px;
+        }
+
+        .article-content li {
+            padding-left: 7px;
+            margin-bottom: 13px;
+        }
+
+        .article-content li::marker {
+            color: #bd9228;
+            font-weight: bold;
+        }
+
+        /* Important Text */
+
+        .article-content strong,
+        .article-content b {
+            color: #9b741a;
+            font-weight: 800;
+        }
+
+        /* Links */
+
+        .article-content a {
+            color: #a47c17;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Quotes */
+
+        .article-content blockquote {
+            margin: 30px 0;
+            padding: 25px 30px;
+            background: #faf6e9;
+            border-left: 5px solid #d4af37;
+            border-radius: 0 12px 12px 0;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Tables */
+
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        .article-content th {
+            background: #171717;
+            color: #d4af37;
+        }
+
+        .article-content th,
+        .article-content td {
+            padding: 15px;
+            border: 1px solid #e8e1d2;
+        }
+
+        /* Mobile Design */
+
+        @media (max-width: 768px) {
+
+            .article-reading-area {
+                padding: 28px 20px;
+                margin: 20px auto;
+                border-radius: 12px;
+            }
+
+            .article-content {
+                font-size: 17px;
+                line-height: 1.85;
+            }
+
+            .article-content h1 {
+                font-size: 28px;
+            }
+
+            .article-content h2 {
+                font-size: 24px;
+                padding: 12px 15px;
+                margin: 35px 0 18px;
+            }
+
+            .article-content h3 {
+                font-size: 20px;
+            }
+
+            .article-content ul,
+            .article-content ol {
+                padding: 18px 18px 18px 38px;
+            }
+
+        }
+
+
+        /* =================================
+   PREMIUM ARTICLE SIDE DESIGN
+================================= */
+
+        body {
+            background-color: #f2eee5;
+            background-image:
+                radial-gradient(circle at 8% 15%,
+                    rgba(212, 175, 55, 0.16),
+                    transparent 25%),
+                radial-gradient(circle at 92% 45%,
+                    rgba(212, 175, 55, 0.13),
+                    transparent 27%),
+                linear-gradient(135deg,
+                    #f5f1e8,
+                    #eae5da);
+            background-attachment: fixed;
+        }
+
+        /* Side Decorative Lines */
+
+        .article-page {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .article-page::before,
+        .article-page::after {
+            content: "";
+            position: fixed;
+            top: 120px;
+            bottom: 50px;
+            width: 5px;
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: -1;
+            background: linear-gradient(to bottom,
+                    transparent,
+                    #d4af37 20%,
+                    #b18a27 50%,
+                    #d4af37 80%,
+                    transparent);
+            opacity: 0.65;
+        }
+
+        .article-page::before {
+            left: 25px;
+        }
+
+        .article-page::after {
+            right: 25px;
+        }
+
+        /* Side Gold Decorative Glow */
+
+        @media (min-width: 1200px) {
+            body {
+                background-image:
+                    radial-gradient(ellipse at 5% 35%,
+                        rgba(212, 175, 55, 0.18),
+                        transparent 35%),
+                    radial-gradient(ellipse at 95% 65%,
+                        rgba(212, 175, 55, 0.16),
+                        transparent 35%),
+                    linear-gradient(135deg,
+                        #f5f1e8,
+                        #eae5da);
+            }
+        }
+
+        /* Mobile Side Design */
+
+        @media (max-width: 768px) {
+
+            .article-page::before,
+            .article-page::after {
+                display: none;
+            }
+
+            body {
+                background-attachment: scroll;
             }
         }
     </style>
+
 </head>
 
 <body>
 
     <main class="article-page">
 
+        <!-- Back to Home -->
+
         <a href="index.html" class="back-link">
             ← Back to Home
         </a>
 
+        <!-- Article Details -->
+
         <div id="articleDetails">
-            <h2>Loading article...</h2>
-        </div>
 
-        <!-- ARTICLE ADVERTISEMENT -->
-
-        <div class="ad-container article-ad">
-
-            <span class="ad-label">ADVERTISEMENT</span>
-
-            <!-- Desktop Banner: 728x90 -->
-            <div class="desktop-ad">
-                <script>
-                    atOptions = {
-                        'key': 'be1aab575105274d786b6af0fb72c185',
-                        'format': 'iframe',
-                        'height': 90,
-                        'width': 728,
-                        'params': {}
-                    };
-                </script>
-
-                <script data-cfasync="false"
-                    src="https://bauval.org/22/be1aab575105274d786b6af0fb72c185"></script>
-            </div>
-
-            <!-- Mobile Banner: 320x50 -->
-            <div class="mobile-ad">
-                <script>
-                    atOptions = {
-                        'key': 'fe75f08e36f098cc3e5093281b90d43b',
-                        'format': 'iframe',
-                        'height': 50,
-                        'width': 320,
-                        'params': {}
-                    };
-                </script>
-
-                <script data-cfasync="false"
-                    src="https://bauval.org/22/fe75f08e36f098cc3e5093281b90d43b"></script>
+            <div class="article-loading">
+                Loading article...
             </div>
 
         </div>
 
     </main>
+
 
     <script type="module">
 
@@ -227,9 +645,9 @@
             document.getElementById("articleDetails");
 
 
-        // ----------------------------------
+        // =================================
         // SEO META TAG FUNCTION
-        // ----------------------------------
+        // =================================
 
         function updateMetaTag(attribute, key, content) {
 
@@ -252,9 +670,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // CANONICAL URL
-        // ----------------------------------
+        // =================================
 
         function updateCanonical(url) {
 
@@ -277,9 +695,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // DYNAMIC ARTICLE SEO
-        // ----------------------------------
+        // =================================
 
         function updateArticleSEO(article, articleId) {
 
@@ -332,12 +750,9 @@
 
             if (article.image) {
 
-                const siteURL =
-                    "https://dailyhub.akhilweb.online/";
-
                 const imageURL = new URL(
                     article.image,
-                    siteURL
+                    window.location.origin + "/"
                 ).href;
 
                 updateMetaTag(
@@ -357,9 +772,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // ESCAPE HTML
-        // ----------------------------------
+        // =================================
 
         function escapeHtml(text) {
 
@@ -383,9 +798,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // INLINE MARKDOWN
-        // ----------------------------------
+        // =================================
 
         function formatInline(text) {
 
@@ -396,9 +811,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // ARTICLE CONTENT FORMATTING
-        // ----------------------------------
+        // =================================
 
         function formatArticleContent(content) {
 
@@ -407,7 +822,7 @@
             const trimmedContent = content.trim();
 
             const hasHTML =
-                /<\/?(h[1-6]|p|strong|b|em|i|u|ul|ol|li|br|blockquote)\b/i
+                /<\/?(h[1-6]|p|strong|b|em|i|u|ul|ol|li|br|blockquote|table|thead|tbody|tr|th|td|a|img)\b/i
                     .test(trimmedContent);
 
             if (hasHTML) {
@@ -512,6 +927,7 @@
 
 
                 // Headings
+
                 const heading =
                     trimmed.match(/^(#{1,3})\s+(.+)$/);
 
@@ -530,7 +946,8 @@
                 }
 
 
-                // Bullet lists
+                // Bullet Lists
+
                 const listItem =
                     trimmed.match(/^-\s+(.+)$/);
 
@@ -570,9 +987,9 @@
         }
 
 
-        // ----------------------------------
+        // =================================
         // ARTICLE VIEW COUNTER
-        // ----------------------------------
+        // =================================
 
         async function countArticleView(articleId) {
 
@@ -603,9 +1020,52 @@
         }
 
 
-        // ----------------------------------
+        // =================================
+        // READING TIME
+        // =================================
+
+        function calculateReadingTime(content) {
+
+            const plainText = String(content || "")
+                .replace(/<[^>]*>/g, " ")
+                .replace(/[#*_`]/g, " ")
+                .trim();
+
+            const wordCount = plainText
+                ? plainText.split(/\s+/).length
+                : 0;
+
+            return Math.max(1, Math.ceil(wordCount / 200));
+
+        }
+
+
+        // =================================
+        // FORMAT ARTICLE DATE
+        // =================================
+
+        function formatArticleDate(dateValue) {
+
+            if (!dateValue) return "Date unavailable";
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return String(dateValue);
+            }
+
+            return date.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        }
+
+
+        // =================================
         // LOAD ARTICLE FROM FIREBASE
-        // ----------------------------------
+        // =================================
 
         async function loadArticle() {
 
@@ -617,8 +1077,12 @@
 
             if (!articleId) {
 
-                articleDetails.textContent =
-                    "Article ID was not provided.";
+                articleDetails.innerHTML = `
+                    <div class="article-error">
+                        <h2>Article Not Found</h2>
+                        <p>Article ID was not provided.</p>
+                    </div>
+                `;
 
                 return;
 
@@ -636,8 +1100,12 @@
 
                 if (!articleSnap.exists()) {
 
-                    articleDetails.textContent =
-                        "Article not found.";
+                    articleDetails.innerHTML = `
+                        <div class="article-error">
+                            <h2>Article Not Found</h2>
+                            <p>The requested article could not be found.</p>
+                        </div>
+                    `;
 
                     return;
 
@@ -647,80 +1115,182 @@
                 const article = articleSnap.data();
 
 
-                // Only published articles
+                // Only Published Articles
+
                 if (article.status !== "published") {
 
-                    articleDetails.textContent =
-                        "This article is not available.";
+                    articleDetails.innerHTML = `
+                        <div class="article-error">
+                            <h2>Article Unavailable</h2>
+                            <p>This article is not available.</p>
+                        </div>
+                    `;
 
                     return;
 
                 }
 
 
-                // Update article SEO
+                // Update SEO
+
                 updateArticleSEO(article, articleId);
 
 
-                // Count one view for this page load
+                // Count Article View
+
                 await countArticleView(articleId);
 
 
-                // Create article layout
+                // Calculate Reading Time
+
+                const readingTime =
+                    calculateReadingTime(article.content);
+
+
+                // Format Date
+
+                const articleDate =
+                    formatArticleDate(article.date);
+
+
+                // Create Premium Article Layout
+
                 articleDetails.innerHTML = `
 
-                    <span class="article-meta">
-                        ${escapeHtml(article.category || "General")}
-                        |
-                        ${escapeHtml(article.date || "")}
-                    </span>
+                    <header class="article-header">
 
-                    <h1></h1>
+                        <span class="article-category"></span>
 
-                    <p class="article-meta"></p>
+                        <h1 class="article-title"></h1>
 
-                    ${article.image
-                        ? `<img id="articleImage" alt="">`
-                        : ""
-                    }
+                        <p class="article-description"></p>
 
-                    <div class="article-content"></div>
+                        <div class="article-information">
+
+                            <span>
+                                Author:
+                                <strong class="article-author"></strong>
+                            </span>
+
+                            <span>
+                                Published:
+                                <strong class="article-date"></strong>
+                            </span>
+
+                            <span>
+                                <strong class="article-reading-time"></strong>
+                            </span>
+
+                        </div>
+
+                    </header>
+
+
+                    <div class="featured-image-container"
+                         id="featuredImageContainer">
+
+                        <img
+                            class="featured-image"
+                            id="articleImage"
+                            alt=""
+                        >
+
+                    </div>
+
+
+                    <section class="article-reading-area">
+
+                        <div class="article-content"></div>
+
+                    </section>
 
                 `;
 
 
-                // Article title
-                articleDetails.querySelector("h1").textContent =
-                    article.title || "";
+                // Category
 
-
-                // Article description
                 articleDetails.querySelector(
-                    "p.article-meta"
-                ).textContent = article.description || "";
+                    ".article-category"
+                ).textContent =
+                    article.category || "General Knowledge";
 
 
-                // Article image
+                // Article Title
+
+                articleDetails.querySelector(
+                    ".article-title"
+                ).textContent =
+                    article.title || "Untitled Article";
+
+
+                // Description
+
+                const descriptionElement =
+                    articleDetails.querySelector(".article-description");
+
+                descriptionElement.textContent =
+                    article.description || "";
+
+                if (!article.description) {
+                    descriptionElement.style.display = "none";
+                }
+
+
+                // Author
+
+                articleDetails.querySelector(
+                    ".article-author"
+                ).textContent =
+                    article.author || "The Daily Hub";
+
+
+                // Date
+
+                articleDetails.querySelector(
+                    ".article-date"
+                ).textContent =
+                    articleDate;
+
+
+                // Reading Time
+
+                articleDetails.querySelector(
+                    ".article-reading-time"
+                ).textContent =
+                    readingTime + " min read";
+
+
+                // Featured Image
+
+                const image =
+                    articleDetails.querySelector("#articleImage");
+
                 if (article.image) {
-
-                    const image =
-                        articleDetails.querySelector("#articleImage");
 
                     image.src = article.image;
 
                     image.alt =
-                        article.title || "Article image";
+                        article.title || "Article featured image";
 
                     image.onerror = function () {
 
-                        this.style.display = "none";
+                        document.getElementById(
+                            "featuredImageContainer"
+                        ).style.display = "none";
 
                     };
+
+                } else {
+
+                    document.getElementById(
+                        "featuredImageContainer"
+                    ).style.display = "none";
 
                 }
 
 
-                // Article content
+                // Article Content
+
                 articleDetails.querySelector(
                     ".article-content"
                 ).innerHTML = formatArticleContent(
@@ -735,17 +1305,21 @@
                     error
                 );
 
-                articleDetails.textContent =
-                    "Article could not be loaded. Please try again.";
+                articleDetails.innerHTML = `
+                    <div class="article-error">
+                        <h2>Something Went Wrong</h2>
+                        <p>Article could not be loaded. Please try again.</p>
+                    </div>
+                `;
 
             }
 
         }
 
 
-        // ----------------------------------
+        // =================================
         // START
-        // ----------------------------------
+        // =================================
 
         loadArticle();
 
@@ -754,4 +1328,3 @@
 </body>
 
 </html>
-```
