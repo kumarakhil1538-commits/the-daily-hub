@@ -140,11 +140,15 @@
             margin-bottom: 35px;
         }
 
+        /* Featured Image - Full Image Visible */
+
         .featured-image {
             display: block;
             width: 100%;
-            max-height: 550px;
-            object-fit: cover;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            object-position: center;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
         }
@@ -330,7 +334,10 @@
             }
 
             .featured-image {
-                max-height: 350px;
+                width: 100%;
+                height: auto;
+                max-height: none;
+                object-fit: contain;
             }
         }
 
